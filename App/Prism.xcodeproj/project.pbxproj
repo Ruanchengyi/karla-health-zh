@@ -700,6 +700,8 @@
 				<string>YES</string>
 				<key>INFOPLIST_FILE</key>
 				<string>Prism-Info.plist</string>
+				<key>INFOPLIST_KEY_CFBundleDisplayName</key>
+				<string>Karla Health</string>
 				<key>INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription</key>
 				<string>Soma reads when you are busy, what each event is called and who a meeting is with, to place walks and breathing in your real gaps and to set meetings against your stress. Who you meet stays on this device. It never reads an event's notes or its place.</string>
 				<key>INFOPLIST_KEY_NSCameraUsageDescription</key>
@@ -816,6 +818,8 @@
 				<string>YES</string>
 				<key>INFOPLIST_FILE</key>
 				<string>Prism-Info.plist</string>
+				<key>INFOPLIST_KEY_CFBundleDisplayName</key>
+				<string>Karla Health</string>
 				<key>INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription</key>
 				<string>Soma reads when you are busy, what each event is called and who a meeting is with, to place walks and breathing in your real gaps and to set meetings against your stress. Who you meet stays on this device. It never reads an event's notes or its place.</string>
 				<key>INFOPLIST_KEY_NSCameraUsageDescription</key>
@@ -1423,7 +1427,7 @@
 				<key>INFOPLIST_FILE</key>
 				<string>SomaWidgets/Info.plist</string>
 				<key>INFOPLIST_KEY_CFBundleDisplayName</key>
-				<string>Soma</string>
+				<string>Karla</string>
 				<key>INFOPLIST_KEY_NSHumanReadableCopyright</key>
 				<string></string>
 				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
@@ -1485,7 +1489,7 @@
 				<key>INFOPLIST_FILE</key>
 				<string>SomaWidgets/Info.plist</string>
 				<key>INFOPLIST_KEY_CFBundleDisplayName</key>
-				<string>Soma</string>
+				<string>Karla</string>
 				<key>INFOPLIST_KEY_NSHumanReadableCopyright</key>
 				<string></string>
 				<key>IPHONEOS_DEPLOYMENT_TARGET</key>
