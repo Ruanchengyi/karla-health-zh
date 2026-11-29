@@ -1,4 +1,4 @@
-# Contributing to Prism
+# Contributing to Karla Health
 
 Thanks for helping. Bug reports, fixes, tests and documentation are all welcome. For a new feature, open an issue first so we can agree on the shape before you build it.
 
@@ -7,12 +7,12 @@ Thanks for helping. Bug reports, fixes, tests and documentation are all welcome.
 You need a Mac with Xcode 27. The app targets iOS 27, iPadOS 27, macOS 27 and visionOS 27. Xcode 27 brings the Swift 6 toolchain; the packages compile in Swift 6 language mode and the app target in Swift 5 mode.
 
 ```bash
-git clone https://github.com/soma-intelligence/prism.git
-cd prism
+git clone https://github.com/soma-intelligence/karla-health.git
+cd karla-health
 open App/Prism.xcodeproj
 ```
 
-Run the `Prism` scheme on an iOS or visionOS simulator. You don't need a backend, an account, a team or any setup: the build as shipped runs in local mode.
+Run the `Prism` scheme on an iOS or visionOS simulator. You don't need a backend, an account, a team or any setup: the build as shipped runs in local mode. The code keeps the internal name Prism, so the project, scheme, targets and folders are still called that.
 
 To run on a Mac or a device, copy `App/Config/Signing.example.xcconfig` to `App/Config/Signing.xcconfig` and set `PRISM_DEVELOPMENT_TEAM` (your ten character team id; a free Personal Team should work for a device run, but the maintainers haven't tried it) and a `PRISM_BUNDLE_ID` that's unique to you. HealthKit on a Mac needs its capability on your team and app id too. Change the app group `group.Soma.Prism` as well (both entitlements files and `SnapshotStore.appGroup` in `App/SomaWidgetKit`) before you run on a Mac or a device: automatic signing under another team can't register Soma's group. That file is git ignored; never commit it, or a `Supabase.xcconfig`. Without a team, the Mac build stops on a missing development certificate and the visionOS device build asks for a team. For a command line compile check that needs no signing, add `CODE_SIGNING_ALLOWED=NO`, as the commands below do.
 
@@ -93,7 +93,7 @@ If your change sends anything new off the device, or adds a field to a request t
 
 ## Contributor license agreement
 
-Prism is licensed under the GNU Affero General Public License v3.0. Soma Labs, Inc. also ships Prism through the App Store from its private source, so it needs the right to use outside code there too.
+Karla Health is licensed under the GNU Affero General Public License v3.0. Soma Labs, Inc. also ships Karla Health through the App Store from its private source, so it needs the right to use outside code there too.
 
 You keep the copyright in what you write. Before your first pull request is merged, you sign the [contributor license agreement](CLA.md), which grants Soma Labs, Inc. the right to use, ship and relicense your contribution, including in its App Store build. Soma asks for this because it builds the App Store version from its private repository, under terms that aren't the AGPL.
 
@@ -109,7 +109,7 @@ If you contribute as part of your job, make sure your employer agrees before you
 
 ## How your change reaches the app
 
-Prism is developed in a private repository at Soma, and this repository is exported from it: [EXPORT.json](EXPORT.json) names the commits each export came from. When we merge your pull request here, a maintainer ports it into the private source, and the next export carries it back with the rest of the work. Your pull request stays merged here in the meantime. If the export changed the same lines, the port may look a little different from your diff.
+Karla Health is developed in a private repository at Soma, and this repository is exported from it: [EXPORT.json](EXPORT.json) names the commits each export came from. When we merge your pull request here, a maintainer ports it into the private source, and the next export carries it back with the rest of the work. Your pull request stays merged here in the meantime. If the export changed the same lines, the port may look a little different from your diff.
 
 ## For maintainers
 

@@ -1,6 +1,6 @@
-# Does Prism run on Mac and Apple Vision Pro?
+# Does Karla Health run on Mac and Apple Vision Pro?
 
-Yes, from source. Prism is one SwiftUI app target that builds for iPhone, iPad, Mac (macOS 27) and Apple Vision Pro (visionOS 27), with `SUPPORTED_PLATFORMS = iphoneos iphonesimulator macosx xros xrsimulator` and device families 1, 2 and 7. Both builds compile, but Apple Health data on Mac and Vision Pro hasn't been checked by hand yet. The TestFlight public beta is for iPhone and iPad.
+Yes, from source. Karla Health is one SwiftUI app target that builds for iPhone, iPad, Mac (macOS 27) and Apple Vision Pro (visionOS 27), with `SUPPORTED_PLATFORMS = iphoneos iphonesimulator macosx xros xrsimulator` and device families 1, 2 and 7. Both builds compile, but Apple Health data on Mac and Vision Pro hasn't been checked by hand yet. The TestFlight public beta is for iPhone and iPad.
 
 ## How it looks there
 
@@ -33,7 +33,7 @@ The visionOS simulator runs the app with no signing setup. Apple Health is empty
 
 ## Related
 
-- [Build Prism from source with Xcode](build-from-source-with-xcode.md)
+- [Build Karla Health from source with Xcode](build-from-source-with-xcode.md)
 - [Widgets and Control Center](widgets-and-control-center.md)
 - [docs/ARCHITECTURE.md](../ARCHITECTURE.md)
 - [README](../../README.md)

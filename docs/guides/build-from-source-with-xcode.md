@@ -1,6 +1,6 @@
-# How do I build Prism from source with Xcode?
+# How do I build Karla Health from source with Xcode?
 
-Clone the repository, open `App/Prism.xcodeproj` in Xcode 27 and run the `Prism` scheme on an iOS or visionOS simulator. That needs no account, no signing team and no setup: the build runs in local mode. To run on your own iPhone or a Mac, copy `App/Config/Signing.example.xcconfig` to `App/Config/Signing.xcconfig` and set your team id, a bundle id and your own app group.
+Clone the repository, open `App/Prism.xcodeproj` in Xcode 27 and run the `Prism` scheme on an iOS or visionOS simulator. That needs no account, no signing team and no setup: the build runs in local mode. To run on your own iPhone or a Mac, copy `App/Config/Signing.example.xcconfig` to `App/Config/Signing.xcconfig` and set your team id, a bundle id and your own app group. The code keeps the internal name Prism, so the project, scheme and targets are still called that.
 
 ## Requirements
 
@@ -10,8 +10,8 @@ Clone the repository, open `App/Prism.xcodeproj` in Xcode 27 and run the `Prism`
 ## Run in the Simulator
 
 ```bash
-git clone https://github.com/soma-intelligence/prism.git
-cd prism && open App/Prism.xcodeproj
+git clone https://github.com/soma-intelligence/karla-health.git
+cd karla-health && open App/Prism.xcodeproj
 ```
 
 Pick the `Prism` scheme and an iPhone or Vision Pro simulator, then Run. Apple Health is empty in the Simulator, so values show as a dash. In a Debug build, the Health seeder in `App/Prism/Features/Dev` writes a month of invented samples so the pages have numbers.
@@ -68,7 +68,7 @@ xcodebuild test -project App/Prism.xcodeproj -scheme Prism \
 
 ## Related
 
-- [Prism on Mac and Vision Pro](prism-on-mac-and-vision-pro.md)
+- [Karla Health on Mac and Vision Pro](karla-health-on-mac-and-vision-pro.md)
 - [Contribute and sign the CLA](contribute-and-sign-the-cla.md)
 - [CONTRIBUTING.md](../../CONTRIBUTING.md), [AGENTS.md](../../AGENTS.md)
 - [README](../../README.md)

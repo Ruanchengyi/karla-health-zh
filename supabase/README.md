@@ -1,4 +1,4 @@
-# Prism's Supabase project
+# Karla Health's Supabase project
 
 Everything the app keeps online lives in one Supabase project: the database with
 row level security, two private storage buckets and four Edge Functions. This

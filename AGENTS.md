@@ -1,11 +1,13 @@
-# AGENTS.md: Prism
+# AGENTS.md: Karla Health
 
 Guidance for coding agents, and for people, working in this repository.
 
-Prism is a native health app. Swift 6 toolchain (packages in Swift 6 language
+Karla Health is a native health app. Swift 6 toolchain (packages in Swift 6 language
 mode, the app target in Swift 5 mode), SwiftUI, SwiftData, HealthKit. The Xcode
 project is `App/Prism.xcodeproj`, the app target `Prism`. Entry:
-`App/Prism/PrismApp.swift`.
+`App/Prism/PrismApp.swift`. The product is called Karla Health, but the code
+keeps the internal name Prism: targets, schemes, folders, bundle ids and app
+groups stay as they are.
 
 Deployment target iOS 27 and macOS 27 (the Ask tab's `.prominent` role is
 iOS 27 API), and the target also builds for macOS and visionOS (`SUPPORTED_PLATFORMS = iphoneos iphonesimulator macosx xros xrsimulator`,
