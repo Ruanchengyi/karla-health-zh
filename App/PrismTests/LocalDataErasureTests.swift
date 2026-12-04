@@ -16,7 +16,7 @@ struct LocalDataErasureTests {
         calendar.timeZone = TimeZone(identifier: "UTC")!
         return calendar
     }()
-    let day = Date(timeIntervalSince1970: 1_790_000_000)
+    let day = Date()
 
     private func exists(_ url: URL) -> Bool {
         FileManager.default.fileExists(atPath: url.path())
