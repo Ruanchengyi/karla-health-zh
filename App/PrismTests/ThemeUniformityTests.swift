@@ -304,14 +304,6 @@ enum ThemeScan {
                   reason: "The frosted water is the system material, not a colour."),
         Exception(file: "OnboardingSignIn.swift", contains: "signInWithAppleButtonStyle",
                   reason: "Apple's Sign in with Apple button comes only in black, white or outlined."),
-        Exception(file: "SignaturePad.swift", contains: ".color(.black)",
-                  reason: "Black ink on white paper: a signed consent reads the same in any theme."),
-        Exception(file: "SignaturePad.swift", contains: "Color.white",
-                  reason: "The paper under the signature, see above."),
-        Exception(file: "CameraPreview.swift", contains: "backgroundColor = .black",
-                  reason: "The letterbox behind the live camera feed."),
-        Exception(file: "CaptureLivePreview.swift", contains: ".ultraThinMaterial",
-                  reason: "A label over the live camera feed: a blur of the picture, not a colour."),
     ]
 
     private static let number = #"-?\d+(?:\.\d+)?"#
