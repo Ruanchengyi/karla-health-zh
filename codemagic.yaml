@@ -1,4 +1,30 @@
 workflows:
+  prism-diagnostics:
+    name: Prism focused diagnostics
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    environment:
+      xcode: latest
+    scripts:
+      - name: Install Metal toolchain
+        script: xcodebuild -downloadComponent MetalToolchain
+      - name: Diagnose failing test suites
+        script: |
+          set +e
+          xcodebuild test -project App/Prism.xcodeproj -scheme Prism \
+            -destination 'platform=iOS Simulator,name=iPhone 18 Pro' \
+            -only-testing:PrismTests/BodyHeaderAndAdditionsTests \
+            -only-testing:PrismTests/CloudRecordContractTests \
+            -only-testing:PrismTests/LocalDataErasureTests \
+            -only-testing:PrismTests/MuscleFigureCreditTests \
+            -only-testing:PrismTests/ProfileCloudTests \
+            -only-testing:PrismTests/SleepPlaceDetectionTests \
+            -only-testing:PrismTests/ThemeUniformityTests \
+            -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO 2>&1 | tee diagnostic.log
+          result=${PIPESTATUS[0]}
+          echo 'Relevant test failures:'
+          grep -n -E -C 3 'Issue recorded|Expectation failed|✘|error:' diagnostic.log
+          exit "$result"
   prism-app-checks:
     name: Prism unsigned app checks
     instance_type: mac_mini_m2
@@ -37,4 +63,3 @@ workflows:
         script: cd Packages/WellnessKit && swift test
       - name: Test SomaWidgetKit
         script: cd App/SomaWidgetKit && swift test
-
