@@ -26,7 +26,7 @@ struct ProfileCloudTests {
 
     /// The columns of `table`, read from its `create table` statement.
     static func columns(of table: String) throws -> Set<String> {
-        let url = StyleGuardTests.root.appendingPathComponent("supabase/migrations/20261003120100_profiles_devices.sql")
+        let url = StyleGuardTests.root.deletingLastPathComponent().appendingPathComponent("supabase/migrations/20261003120100_profiles_devices.sql")
         let sql = try String(contentsOf: url, encoding: .utf8)
         let block = try #require(sql.range(of: "create table public.\(table) (")).upperBound
         let end = try #require(sql.range(of: "\n);", range: block..<sql.endIndex)).lowerBound
