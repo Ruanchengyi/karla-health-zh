@@ -23,7 +23,7 @@ struct CloudRecordContractTests {
 
     /// The payload keys each table's trigger reads, by table.
     static func serverKeys() throws -> [String: Set<String>] {
-        let url = StyleGuardTests.root.appendingPathComponent("supabase/migrations/20261003120300_app_records.sql")
+        let url = StyleGuardTests.root.deletingLastPathComponent().appendingPathComponent("supabase/migrations/20261003120300_app_records.sql")
         let sql = try String(contentsOf: url, encoding: .utf8)
         let function = try NSRegularExpression(
             pattern: #"create or replace function public\.(\w+)_project\(\)(.*?)\$\$;"#,
