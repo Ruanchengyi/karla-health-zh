@@ -79,9 +79,7 @@ struct MuscleFreshnessReadingsTests {
 struct MuscleFigureCreditTests {
     @Test("NOTICE.md carries the figure's credit line and links, word for word as About shows them")
     func noticeMatchesAbout() throws {
-        let notice = URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-            .appending(path: "open-source/overlay/NOTICE.md")
+        let notice = StyleGuardTests.root.deletingLastPathComponent().appendingPathComponent("NOTICE.md")
         let text = try String(contentsOf: notice, encoding: .utf8)
         #expect(text.contains(OpenSourcePage.muscleFigureCredit))
         for credit in FigureCredit.all {
