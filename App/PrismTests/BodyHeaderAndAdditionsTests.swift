@@ -28,9 +28,7 @@ struct BodyHeaderAndAdditionsTests {
 
     @Test("NOTICE.md credits the same photographs as Settings, About")
     func noticeMatches() throws {
-        let notice = URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent().deletingLastPathComponent()
-            .appending(path: "open-source/overlay/NOTICE.md")
+        let notice = StyleGuardTests.root.deletingLastPathComponent().appendingPathComponent("NOTICE.md")
         let text = try String(contentsOf: notice, encoding: .utf8)
         for credit in PhotoCredit.all {
             #expect(text.contains("https://unsplash.com/photos/\(credit.photoID)"), "\(credit.photoID)")
