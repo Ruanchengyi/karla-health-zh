@@ -16,7 +16,7 @@ struct SleepPlaceDetectionTests {
         calendar.timeZone = TimeZone(identifier: "UTC")!
         return calendar
     }()
-    let day = Date(timeIntervalSince1970: 1_790_000_000)
+    let day = Date()
     let home = (37.4443, -122.1598)
     let friend = (37.4502, -122.1462)
 
