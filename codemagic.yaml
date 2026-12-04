@@ -6,6 +6,8 @@ workflows:
     environment:
       xcode: latest
     scripts:
+      - name: Install Metal toolchain
+        script: xcodebuild -downloadComponent MetalToolchain
       - name: Build and test on iPhone simulator
         script: |
           xcodebuild test -project App/Prism.xcodeproj -scheme Prism \
@@ -27,9 +29,12 @@ workflows:
     environment:
       xcode: latest
     scripts:
+      - name: Install Metal toolchain
+        script: xcodebuild -downloadComponent MetalToolchain
       - name: Test SomaUI
         script: cd Packages/SomaUI && swift test
       - name: Test WellnessKit
         script: cd Packages/WellnessKit && swift test
       - name: Test SomaWidgetKit
         script: cd App/SomaWidgetKit && swift test
+
