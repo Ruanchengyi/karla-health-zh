@@ -84,7 +84,7 @@ struct AskPage: View {
                     .ignoresSafeArea()
                     .contentShape(.rect)
                     .onTapGesture { setHistory(false) }
-                    .accessibilityLabel("Close history")
+                    .accessibilityLabel("关闭历史记录")
                     .accessibilityAddTraits(.isButton)
                     .drawerDrag(minimumDistance: theme.metrics.spaceM, isRightToLeft: layoutDirection == .rightToLeft,
                                 changed: dragDrawer, ended: dropDrawer)
@@ -161,12 +161,12 @@ struct AskPage: View {
             .background(theme.colors.canvas.color.ignoresSafeArea())
             .safeAreaInset(edge: .bottom) { composer }
             .journeyDestinations()
-            .tabPageChrome(title: "Ask Soma")
+            .tabPageChrome(title: "问问 Soma")
             .toolbar {
                 // The mark, small, in place of the bar's title: the title
                 // still names the window on a Mac and the page to VoiceOver.
                 ToolbarItem(placement: .principal) {
-                    SomaMark(accessibilityLabel: "Ask Soma")
+                    SomaMark(accessibilityLabel: "问问 Soma")
                         .scaleEffect(0.8)
                 }
 #if !os(visionOS)
@@ -178,7 +178,7 @@ struct AskPage: View {
                         Image(systemName: "clock.arrow.circlepath")
                             .foregroundStyle(theme.colors.inkPrimary.color)
                     }
-                    .accessibilityLabel("Conversations")
+                    .accessibilityLabel("对话记录")
                 }
                 if !turns.isEmpty {
                     ToolbarItem(placement: .primaryAction) {
@@ -186,7 +186,7 @@ struct AskPage: View {
                             Image(systemName: "square.and.pencil")
                                 .foregroundStyle(theme.colors.inkPrimary.color)
                         }
-                        .accessibilityLabel("New chat")
+                        .accessibilityLabel("新对话")
                     }
                 }
             }
@@ -319,7 +319,7 @@ struct AskPage: View {
             guard let key = providers.key(for: provider) else { return FailingAskAnswering(failure: .missingKey(provider)) }
             if let missing = providers.missing(for: provider) {
                 return FailingAskAnswering(failure: AskFailure(kind: .missingKey, title: missing,
-                                                               detail: "Finish \(provider.title) in Ask\u{2019}s settings.", opensSettings: true))
+                                                               detail: "请在问答设置中完成 \(provider.title) 的配置。", opensSettings: true))
             }
             return RemoteAskAnswering(provider: provider, key: key, model: providers.model(for: provider),
                                       endpoint: providers.endpoint(for: provider), context: context)
@@ -439,9 +439,9 @@ struct AskPage: View {
                     .contentShape(.circle)
             }
             .buttonStyle(.somaGlassPress)
-            .accessibilityLabel("Log something")
+            .accessibilityLabel("添加记录")
 
-            TextField(turns.isEmpty ? "Ask Soma anything" : "Ask a follow-up", text: $draft)
+            TextField(turns.isEmpty ? "问问 Soma" : "继续提问", text: $draft)
                 .textFieldStyle(.plain)
                 .somaFont(theme.typography.body)
                 .foregroundStyle(colors.inkPrimary.color)
@@ -511,9 +511,9 @@ private enum ComposerAction: Equatable {
 
     var label: LocalizedStringKey {
         switch self {
-        case .speak: "Speak"
-        case .send: "Send"
-        case .stop: "Stop answering"
+        case .speak: "语音输入"
+        case .send: "发送"
+        case .stop: "停止回答"
         }
     }
 }
@@ -586,21 +586,21 @@ private enum AskSheet: String, Identifiable {
         switch self {
         case .attach:
             NotWiredPage(
-                eyebrow: "Ask",
-                title: "Add to your question",
-                message: "Photos of a meal or a label will go with a question here. Nothing is connected yet."
+                eyebrow: "问答",
+                title: "为问题添加内容",
+                message: "将来可以在这里附上餐食或标签照片。目前此功能尚未连接。"
             )
         case .voice:
             NotWiredPage(
-                eyebrow: "Ask",
-                title: "Talk to Soma",
-                message: "Asking out loud comes with the conversation model. Until then, type or tap a question from today."
+                eyebrow: "问答",
+                title: "与 Soma 对话",
+                message: "语音提问需要对话模型。启用前，请输入问题或选择今天的推荐问题。"
             )
         case .move:
             NotWiredPage(
-                eyebrow: "Try this",
-                title: "Guided sessions",
-                message: "The guided session opens here once it is built. Today\u{2019}s move is still on the Pulse tab."
+                eyebrow: "试试看",
+                title: "引导练习",
+                message: "引导练习完成后会在这里打开。今天的建议仍可在状态页面查看。"
             )
         }
     }
@@ -653,10 +653,10 @@ struct AskReadyView: View {
 
         VStack(alignment: .leading, spacing: metrics.leadSpacing * 1.5) {
             VStack(alignment: .leading, spacing: metrics.spaceXS) {
-                Text(name.map { "Hi \($0)" } ?? String(localized: "Ask Soma"))
+                Text(name.map { "你好，\($0)" } ?? String(localized: "问问 Soma"))
                     .somaFont(type.title)
                     .foregroundStyle(colors.inkPrimary.color)
-                Text("Answers quote your Apple Health readings and say where each number comes from.")
+                Text("回答会引用你的 Apple 健康数据，并说明每项数据的来源。")
                     .somaFont(type.callout)
                     .foregroundStyle(colors.inkSecondary.color)
                     .fixedSize(horizontal: false, vertical: true)
@@ -766,23 +766,23 @@ private struct AskTurnView: View {
             case .waiting:
                 AskTypingIndicator()
             case .stopped:
-                Text("Stopped")
+                Text("已停止")
                     .somaFont(type.caption)
                     .foregroundStyle(colors.inkSecondary.color)
             case .failed:
                 // What happened, then what to do, then the one action that
                 // fixes it: never a code (owner, 2026-10-24).
                 VStack(alignment: .leading, spacing: metrics.spaceXS) {
-                    Text(turn.failure?.title ?? "Soma couldn\u{2019}t answer")
+                    Text(turn.failure?.title ?? "Soma 暂时无法回答")
                         .somaFont(type.callout)
                         .foregroundStyle(colors.inkPrimary.color)
-                    Text(turn.failure?.detail ?? "Try again in a moment.")
+                    Text(turn.failure?.detail ?? "请稍后重试。")
                         .somaFont(type.caption)
                         .foregroundStyle(colors.inkSecondary.color)
                         .fixedSize(horizontal: false, vertical: true)
                     HStack(spacing: metrics.cardSpacing) {
                         if turn.failure?.opensSettings == true {
-                            Button("Choose a model", action: openModels)
+                            Button("选择模型", action: openModels)
                                 .somaFont(type.caption)
                                 .foregroundStyle(colors.inkPrimary.color)
                                 .padding(.horizontal, metrics.spaceM)
@@ -791,7 +791,7 @@ private struct AskTurnView: View {
                                 .buttonStyle(.somaGlassPress)
                                 .frame(minHeight: metrics.minimumTapTarget)
                         }
-                        Button("Try again", action: retry)
+                        Button("重试", action: retry)
                             .somaFont(type.caption)
                             .foregroundStyle(colors.inkSecondary.color)
                             .buttonStyle(.somaGlassPress)
@@ -839,7 +839,7 @@ private struct AskTurnView: View {
                         .contentShape(.rect)
                     }
                     .buttonStyle(.somaGlassPress)
-                    .accessibilityLabel("Try this: \(move.title)")
+                    .accessibilityLabel("试试看：\(move.title)")
                     .accessibilityHint(move.reason)
                 }
 
@@ -880,7 +880,7 @@ private struct AskTypingIndicator: View {
         .frame(minHeight: metrics.minimumTapTarget * 0.6, alignment: .leading)
         .somaOnScreen($isOnScreen)
         .accessibilityElement()
-        .accessibilityLabel("Soma is answering")
+        .accessibilityLabel("Soma 正在回答")
     }
 
     /// 0 to 1 and back, each dot a third of a beat behind the one before. A

@@ -105,9 +105,9 @@ struct PulseTodayTests {
         #expect(today.moves.isEmpty)
         #expect(today.carrying == nil)
         #expect(today.hasData == false)
-        #expect(today.headline == "Nothing to read yet.")
+        #expect(today.headline == "暂时没有数据。")
         #expect(today.events.map(\.title) == ["Now"])
-        #expect(today.events.last?.detail == "Nothing recorded yet today.")
+        #expect(today.events.last?.detail == "今天暂无记录。")
     }
 
     // MARK: - Sleep
@@ -131,7 +131,7 @@ struct PulseTodayTests {
         // down to the quarter hour.
         #expect(today.moves.first?.title == "In bed by 22:45")
         #expect(today.events.first?.title == "Woke up")
-        #expect(today.events.first?.detail == "Slept 5h 30m, 1h of deep sleep.")
+        #expect(today.events.first?.detail == "睡眠 5h 30m，其中深睡 1h。")
     }
 
     @Test("Bedtime comes from the month's longest nights")
@@ -158,7 +158,7 @@ struct PulseTodayTests {
         samples += night(hours: 8, day: 0, deepMinutes: 68)
         let today = page(PulseInputs(now: at(9), sleep: samples))
 
-        #expect(today.sleepCard.summary == "Your longest night this week, 1h 8m deep.")
+        #expect(today.sleepCard.summary == "这是你本周睡得最长的一晚，深睡 1h 8m。")
         #expect(today.nights.last == 8)
         #expect(today.nights.count == 7)
     }
@@ -187,7 +187,7 @@ struct PulseTodayTests {
         let peaks = today.events.filter { $0.title == "Stress peak" }
         #expect(peaks.count == 1)
         #expect(peaks.first?.time == "14:30")
-        #expect(peaks.first?.detail == "Heart at 104 while still, 49 above resting.")
+        #expect(peaks.first?.detail == "静止时心率为 104，比静息心率高 49。")
         #expect(today.carrying == .mind)
         #expect(today.headline == "Slow the afternoon down.")
     }
@@ -211,7 +211,7 @@ struct PulseTodayTests {
         let today = page(PulseInputs(now: at(15), restingHeartRate: resting))
 
         #expect(today.heartCard.value == "54")
-        #expect(today.heartCard.summary == "4 below your usual.")
+        #expect(today.heartCard.summary == "比平时低 4。")
         #expect(today.restingBand == 58...58)
         #expect(today.restingDays.last == 54)
         #expect(today.restingDays.count == 14)
@@ -223,7 +223,7 @@ struct PulseTodayTests {
         resting.append(reading("HKQuantityTypeIdentifierRestingHeartRate", 59.6, at: at(8)))
         let today = page(PulseInputs(now: at(20), restingHeartRate: resting))
 
-        #expect(today.heartCard.summary == "5 above your usual.")
+        #expect(today.heartCard.summary == "比平时高 5。")
         #expect(today.moves.contains { $0.aspect == .heart })
     }
 
@@ -270,7 +270,7 @@ struct PulseTodayTests {
 
     @Test("The body card asks for the VO2 max reading the fitness age needs, and says nothing without an age")
     func bodyCard() {
-        #expect(page(PulseInputs(now: at(9), age: 46)).bodyCard.summary == "Needs a VO2 max reading.")
+        #expect(page(PulseInputs(now: at(9), age: 46)).bodyCard.summary == "需要最大摄氧量记录。")
         #expect(page(PulseInputs(now: at(9))).bodyCard.summary == nil)
     }
 

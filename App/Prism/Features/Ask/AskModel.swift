@@ -98,7 +98,7 @@ struct AskAnswer: Equatable, Sendable {
     /// "From Apple Health: HRV, resting heart rate and sleep."
     var sourceLine: String? {
         guard !sources.isEmpty else { return nil }
-        return "From Apple Health: \(sources.formatted(.list(type: .and)))."
+        return "来源：Apple 健康，\(sources.formatted(.list(type: .and)))。"
     }
 }
 
@@ -110,12 +110,12 @@ struct AskAnswer: Equatable, Sendable {
 /// turns the answer into what would fill it.
 enum Ask {
     static func suggestions(_ facts: AskFacts) -> [AskSuggestion] {
-        let mind = facts.variability.map { "Why is my HRV \($0) ms today?" } ?? "What is my HRV saying today?"
-        let sleep = facts.variabilityTrend == .down ? "Can tonight bring my HRV back?" : "How did last night\u{2019}s sleep do?"
+        let mind = facts.variability.map { "为什么我今天的 HRV 是 \($0) 毫秒？" } ?? "我今天的 HRV 说明了什么？"
+        let sleep = facts.variabilityTrend == .down ? "今晚的睡眠能帮助恢复 HRV 吗？" : "我昨晚睡得怎么样？"
         return [
             AskSuggestion(topic: .mind, question: mind, aspect: .mind),
             AskSuggestion(topic: .sleep, question: sleep, aspect: .sleep),
-            AskSuggestion(topic: .training, question: "Can I train hard tomorrow?", aspect: .activity),
+            AskSuggestion(topic: .training, question: "我明天可以高强度训练吗？", aspect: .activity),
         ]
     }
 
@@ -128,10 +128,15 @@ enum Ask {
 
     static func answer(to question: String, facts: AskFacts) -> AskAnswer {
         let offered = suggestions(facts)
-        guard let topic = topic(of: question, in: offered) else {
+        let legacy = [
+            AskSuggestion(topic: .mind, question: facts.variability.map { "Why is my HRV \($0) ms today?" } ?? "What is my HRV saying today?", aspect: .mind),
+            AskSuggestion(topic: .sleep, question: facts.variabilityTrend == .down ? "Can tonight bring my HRV back?" : "How did last night\u{2019}s sleep do?", aspect: .sleep),
+            AskSuggestion(topic: .training, question: "Can I train hard tomorrow?", aspect: .activity),
+        ]
+        guard let topic = topic(of: question, in: offered) ?? topic(of: question, in: legacy) else {
             return AskAnswer(
-                lead: "The conversation model isn\u{2019}t connected yet.",
-                rest: "For now I answer the questions under From today, from the numbers on this phone. Nothing you type leaves it.",
+                lead: "对话模型尚未连接。",
+                rest: "目前可以根据手机上的数据回答今天的推荐问题。你输入的内容不会离开这台手机。",
                 signals: 0, sources: [], move: nil, followUps: offered, isModelMissing: true
             )
         }
@@ -148,27 +153,27 @@ enum Ask {
     private static func mind(_ facts: AskFacts, followUps: [AskSuggestion]) -> AskAnswer {
         guard let hrv = facts.variability else {
             return AskAnswer(
-                lead: "I have no heart rate variability from today yet.",
-                rest: "Your watch measures it while you rest, most nights. Once one lands, this answer reads from it.",
+                lead: "今天还没有心率变异性数据。",
+                rest: "手表通常会在你休息时测量。记录出现后即可查看分析。",
                 signals: 0, sources: [], move: nil, followUps: followUps, isModelMissing: false
             )
         }
-        let restingLine = facts.resting.map { " Resting heart rate reads \($0) bpm." } ?? ""
+        let restingLine = facts.resting.map { "静息心率为每分钟 \($0) 次。" } ?? ""
         let lead: String
         let rest: String
         switch facts.variabilityTrend {
         case .down:
-            lead = "Your HRV is \(hrv) ms, below your usual."
-            rest = "A short night, a late meal, alcohol or hard training the day before can each lower it. Your Journal shows which of those you logged." + restingLine
+            lead = "你的 HRV 为 \(hrv) 毫秒，低于平时。"
+            rest = "睡眠不足、晚餐较晚、饮酒或前一天高强度训练都可能影响 HRV。你可以查看日记中的相关记录。" + restingLine
         case .up:
-            lead = "Your HRV is \(hrv) ms, above your usual."
-            rest = "Higher than usual tends to follow full nights and easy days." + restingLine
+            lead = "你的 HRV 为 \(hrv) 毫秒，高于平时。"
+            rest = "充足睡眠和轻松的日子之后，HRV 有时会高于平时。" + restingLine
         case nil:
-            lead = "Your HRV is \(hrv) ms, close to your usual."
-            rest = "Nothing stands out today." + restingLine
+            lead = "你的 HRV 为 \(hrv) 毫秒，接近平时水平。"
+            rest = "今天没有明显变化。" + restingLine
         }
         var sources = ["HRV"]
-        if facts.resting != nil { sources.append("resting heart rate") }
+        if facts.resting != nil { sources.append("静息心率") }
         return AskAnswer(lead: lead, rest: rest, signals: sources.count, sources: sources,
                          move: facts.move, followUps: followUps, isModelMissing: false)
     }
@@ -176,21 +181,21 @@ enum Ask {
     private static func sleep(_ facts: AskFacts, followUps: [AskSuggestion]) -> AskAnswer {
         guard let slept = facts.sleep else {
             return AskAnswer(
-                lead: "I have no sleep from last night.",
-                rest: "Wear your watch to bed and I can read your nights.",
+                lead: "没有昨晚的睡眠记录。",
+                rest: "睡觉时佩戴手表，之后就可以查看睡眠记录。",
                 signals: 0, sources: [], move: nil, followUps: followUps, isModelMissing: false
             )
         }
         let lead: String
         switch facts.sleepTrend {
-        case .down: lead = "You slept \(slept) last night, less than usual."
-        case .up: lead = "You slept \(slept) last night, more than usual."
-        case nil: lead = "You slept \(slept) last night, about your usual."
+        case .down: lead = "你昨晚睡了 \(slept)，比平时少。"
+        case .up: lead = "你昨晚睡了 \(slept)，比平时多。"
+        case nil: lead = "你昨晚睡了 \(slept)，与平时差不多。"
         }
         let rest = facts.variabilityTrend == .down
-            ? "A full night is the surest way to bring HRV back. An early, dim evening helps it most."
-            : "Keep the same bedtime tonight and it should hold."
-        var sources = ["sleep"]
+            ? "充足睡眠可能有助于恢复 HRV。今晚可以早点休息，调暗灯光。"
+            : "今晚可以保持相同的就寝时间。"
+        var sources = ["睡眠"]
         if facts.variabilityTrend == .down { sources.insert("HRV", at: 0) }
         return AskAnswer(lead: lead, rest: rest, signals: sources.count, sources: sources,
                          move: facts.move, followUps: followUps, isModelMissing: false)
@@ -199,45 +204,45 @@ enum Ask {
     private static func training(_ facts: AskFacts, followUps: [AskSuggestion]) -> AskAnswer {
         if facts.variability == nil, facts.sleep == nil, facts.status.holdsTrainingBack {
             return AskAnswer(
-                lead: "I\u{2019}d keep tomorrow easy.",
+                lead: "建议明天适当放轻松。",
                 rest: facts.status == .unwell
-                    ? "You marked yourself unwell, and recovery comes first. Change your status on Pulse when you feel better."
-                    : "You are on a planned rest, so a low day costs nothing. Change your status on Pulse when you start again.",
+                    ? "你记录了身体不适，先以休息恢复为主。感觉好转后可以在状态页面修改。"
+                    : "你正在计划休息。恢复训练后可以在状态页面修改。",
                 signals: 0, sources: [], move: nil, followUps: followUps, isModelMissing: false
             )
         }
         guard facts.variability != nil || facts.sleep != nil else {
             return AskAnswer(
-                lead: "I can\u{2019}t tell yet.",
-                rest: "Apple Health holds no HRV or sleep for today, and those are what readiness is read from.",
+                lead: "暂时无法判断。",
+                rest: "Apple 健康中没有今天的 HRV 或睡眠数据，而判断需要这些记录。",
                 signals: 0, sources: [], move: nil, followUps: followUps, isModelMissing: false
             )
         }
         var sources: [String] = []
         if facts.variability != nil { sources.append("HRV") }
-        if facts.sleep != nil { sources.append("sleep") }
+        if facts.sleep != nil { sources.append("睡眠") }
 
         var strains: [String] = []
         if facts.status.holdsTrainingBack {
-            strains.append(facts.status == .unwell ? "you marked yourself unwell" : "you are on a planned rest")
+            strains.append(facts.status == .unwell ? "你记录了身体不适" : "你正在计划休息")
         }
-        if facts.variabilityTrend == .down { strains.append("your HRV is below your usual") }
-        if facts.sleepTrend == .down { strains.append("last night was short") }
+        if facts.variabilityTrend == .down { strains.append("你的 HRV 低于平时") }
+        if facts.sleepTrend == .down { strains.append("你昨晚睡得较少") }
 
         if !strains.isEmpty {
             let reason = strains.formatted(.list(type: .and))
             return AskAnswer(
-                lead: "I\u{2019}d keep tomorrow easy.",
-                rest: "Today \(reason). See how tonight goes and ask again in the morning.",
+                lead: "建议明天适当放轻松。",
+                rest: "今天\(reason)。今晚休息后，明天早上可以再看看。",
                 signals: sources.count, sources: sources, move: nil, followUps: followUps, isModelMissing: false
             )
         }
-        let readings = [facts.variability.map { "HRV at \($0) ms" }, facts.sleep.map { "\($0) of sleep" }]
+        let readings = [facts.variability.map { "HRV 为 \($0) 毫秒" }, facts.sleep.map { "睡眠时长为 \($0)" }]
             .compactMap { $0 }
             .formatted(.list(type: .and))
         return AskAnswer(
-            lead: "Your readings support a hard session.",
-            rest: "\(readings.prefix(1).uppercased())\(readings.dropFirst()) sit at or above your usual. Ask again tomorrow morning, after tonight\u{2019}s sleep.",
+            lead: "目前的数据支持进行高强度训练。",
+            rest: "\(readings)处于或高于你的平时水平。今晚休息后，明天早上可以再看看。",
             signals: sources.count, sources: sources, move: nil, followUps: followUps, isModelMissing: false
         )
     }

@@ -131,7 +131,7 @@ struct VaultDataTypePage: View {
                 } label: {
                     Image(systemName: "info.circle")
                 }
-                .accessibilityLabel(Text("About \(title)"))
+                .accessibilityLabel(Text("关于\(title)"))
             }
         }
         .sheet(isPresented: $showsInfo) {
@@ -193,13 +193,13 @@ struct VaultDataTypePage: View {
         let listed = MetricPageWords.sources(origins)
         if let type {
             VStack(alignment: .leading, spacing: theme.metrics.cardSpacing) {
-                Text("Sources")
+                Text("数据来源")
                     .somaFont(theme.typography.eyebrow)
                     .foregroundStyle(theme.colors.inkSecondary.color)
                     .accessibilityAddTraits(.isHeader)
                 SomaSourceList(listed) {
                     NavigationLink(value: VaultRoute.allData(type)) {
-                        SomaBrowseRow(title: "All readings")
+                        SomaBrowseRow(title: "所有记录")
                             .contentShape(.rect)
                     }
                     .buttonStyle(.somaBrowseRow)

@@ -101,7 +101,7 @@ struct TrackAddToday: View {
                         ForEach(0..<4, id: \.self) { column in
                             if column < rows[index].count {
                                 if let tile = rows[index][column] {
-                                    SomaGlyphTile(tile.title, symbol: tile.symbol, hue: tile.hue) {
+                                    SomaGlyphTile(String(localized: LocalizedStringResource(stringLiteral: tile.title)), symbol: tile.symbol, hue: tile.hue) {
                                         if let route = tile.route {
                                             opened = route
                                         } else if tile.opensCycle {

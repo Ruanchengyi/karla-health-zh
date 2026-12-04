@@ -34,10 +34,10 @@ struct TrackCameraScanIntro: View {
         let type = theme.typography
         let colors = theme.colors
 
-        TrackEntryPage(title: "Camera scan") {
+        TrackEntryPage(title: String(localized: "Camera scan")) {
             VStack(alignment: .leading, spacing: metrics.spaceM) {
                 VStack(alignment: .leading, spacing: metrics.spaceS) {
-                    TrackEyebrow("Before you start")
+                    TrackEyebrow(String(localized: "Before you start"))
                     Text("Thirty still seconds")
                         .somaFont(type.headline)
                         .foregroundStyle(colors.inkPrimary.color)
@@ -70,7 +70,7 @@ struct TrackCameraScanIntro: View {
                     .fixedSize(horizontal: false, vertical: true)
 
                 VStack(alignment: .leading, spacing: metrics.spaceS) {
-                    TrackEyebrow("How long")
+                    TrackEyebrow(String(localized: "How long"))
                     HStack(spacing: metrics.spaceS) {
                         option(.quick, title: "Quick", value: "20 seconds", detail: "Pulse only")
                         option(.complete, title: "Complete", value: "60 seconds", detail: "Pulse, HRV, breathing and skin")

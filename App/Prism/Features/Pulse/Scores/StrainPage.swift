@@ -22,16 +22,16 @@ struct StrainPage: View {
     var body: some View {
         let page = ScorePages.strain(health.scores, inputs)
 
-        ScorePageScaffold(aspect: .activity, title: "Strain") {
+        ScorePageScaffold(aspect: .activity, title: "运动负荷") {
             ScoreStage(aspect: .activity, lead: page.lead, series: health.scores?.strainSeries ?? [], directional: false)
             ScoreHead(page.lead)
             ScoreStats(stats: [
-                SomaStat("Active kcal", value: page.activeEnergy),
-                SomaStat("Steps", value: page.steps),
-                SomaStat("Stand hours", value: page.standHours),
+                SomaStat("活动能量（千卡）", value: page.activeEnergy),
+                SomaStat("步数", value: page.steps),
+                SomaStat("站立小时", value: page.standHours),
             ])
             StrainZonesCard(zones: page.zones)
-            SomaChartCard(eyebrow: "Training load", value: page.load.map { ScoreMath.number($0) }, unit: "7 day load",
+            SomaChartCard(eyebrow: "训练负荷", value: page.load.map { ScoreMath.number($0) }, unit: "7 天负荷",
                           note: page.loadNote) {
                 let values = page.loadSeries
                 let top = max(page.loadBand?.upperBound ?? 0, values.compactMap { $0 }.max() ?? 0) * 1.15
@@ -41,15 +41,15 @@ struct StrainPage: View {
                             value.map { (Double(index) / Double(max(1, values.count - 1)), $0) }
                         },
                         aspect: .activity, range: 0...max(1, top), band: page.loadBand, solidUntil: 1,
-                        labels: ["60 days ago", "Today"])
+                        labels: ["60 天前", "今天"])
                 } else {
-                    ScoreEmptyPlot(message: "Your load draws here after a week of days.")
+                    ScoreEmptyPlot(message: "记录一周后，此处将显示你的负荷。")
                 }
             }
-            ScoreUsualCard(title: "This week", aspect: .activity, lines: page.lines)
+            ScoreUsualCard(title: "本周", aspect: .activity, lines: page.lines)
             ScoreLinks(links: [page.workout.map { workout in
                 ScoreLink(title: workout, detail: page.workoutDetail)
-            }, ScoreLink(title: "How your score is built") { showsBuilt = true }].compactMap { $0 })
+            }, ScoreLink(title: "分数如何计算") { showsBuilt = true }].compactMap { $0 })
             if let move = page.move {
                 ScoreMoveCard(move: move, aspect: .activity)
             }
@@ -77,9 +77,9 @@ private struct StrainZonesCard: View {
 
         SomaCard {
             VStack(alignment: .leading, spacing: 0) {
-                SomaCardHeader("Heart rate zones", caption: "Today, so far")
+                SomaCardHeader("心率区间", caption: "今天截至目前")
                 if zones.isEmpty {
-                    Text("No zones yet")
+                    Text("暂无区间数据")
                         .somaFont(type.caption)
                         .foregroundStyle(colors.inkSecondary.color)
                         .padding(.top, theme.metrics.spaceM)
@@ -87,7 +87,7 @@ private struct StrainZonesCard: View {
                     ScoreRows(zones) { zone in
                         HStack(spacing: theme.metrics.moveRowGap) {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Zone \(zone.id)")
+                                Text("区间 \(zone.id)")
                                     .somaFont(type.body)
                                     .foregroundStyle(colors.inkPrimary.color)
                                 Text(zone.bpm)

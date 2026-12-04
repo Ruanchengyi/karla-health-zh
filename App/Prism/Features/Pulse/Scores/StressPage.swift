@@ -24,16 +24,16 @@ struct StressPage: View {
         let now = inputs?.now ?? Date()
         let calendar = Calendar.current
 
-        ScorePageScaffold(aspect: .mind, title: "Stress") {
+        ScorePageScaffold(aspect: .mind, title: "压力") {
             ScoreStage(aspect: .mind, lead: page.lead, series: health.scores?.stressSeries ?? [], higherIsBetter: false)
             ScoreHead(page.lead)
             ScoreStats(stats: [
-                SomaStat("Highest", value: page.highest),
-                SomaStat("Lowest", value: page.lowest),
-                SomaStat("Average", value: page.average),
+                SomaStat("最高", value: page.highest),
+                SomaStat("最低", value: page.lowest),
+                SomaStat("平均", value: page.average),
             ])
-            SomaChartCard(eyebrow: "Today", value: page.line.isEmpty ? nil : "\(page.peaks.count)",
-                          unit: page.peaks.count == 1 ? "stress peak" : "stress peaks", note: page.peaksNote) {
+            SomaChartCard(eyebrow: "今天", value: page.line.isEmpty ? nil : "\(page.peaks.count)",
+                          unit: "次压力高峰", note: page.peaksNote) {
                 ScoreDayLanes(
                     sleep: (inputs?.recordedNights ?? []).filter { $0.end > calendar.startOfDay(for: now) },
                     moves: (inputs?.workouts ?? []).filter { calendar.isDate($0.start, inSameDayAs: now) }
@@ -41,15 +41,15 @@ struct StressPage: View {
                     peaks: page.peaks, now: now, aspect: .mind)
             }
             StressBandsCard(minutes: page.bandMinutes, wake: page.wakeTime)
-            ScoreUsualCard(title: "What stress leans on", aspect: .mind, lines: page.lines)
+            ScoreUsualCard(title: "影响压力的因素", aspect: .mind, lines: page.lines)
             ScoreLinks(links: [
-                ScoreLink(title: "Reading your stress score", detail: "4 min") { reader = .stressArticle },
-                ScoreLink(title: "How stress is measured") { reader = .stressMeasured },
+                ScoreLink(title: "了解你的压力分数", detail: "4 分钟") { reader = .stressArticle },
+                ScoreLink(title: "压力如何测量") { reader = .stressMeasured },
             ])
             ScoreMoveCard(
-                move: ScorePages.Move(eyebrow: "Now", title: "Four minutes of slow breathing",
-                                      detail: "Slow breathing lifts HRV within minutes.", remindAt: nil),
-                aspect: .mind, actionTitle: "Start", action: { breathes = true })
+                move: ScorePages.Move(eyebrow: "现在", title: "缓慢呼吸四分钟",
+                                      detail: "缓慢呼吸可能有助于提高心率变异性。", remindAt: nil),
+                aspect: .mind, actionTitle: "开始", action: { breathes = true })
         }
         .scoreInputs([.heart, .today, .nights], into: $inputs)
         .sheet(item: $reader) { $0.sheet(stress: health.scores?.stress) }
@@ -67,7 +67,7 @@ private struct StressBandsCard: View {
     @Environment(\.somaTheme) private var theme
 
     private static let bands: [(title: String, detail: String)] = [
-        ("Low", "under 34"), ("Moderate", "34 to 66"), ("High", "67 and over"),
+        ("低", "低于 34"), ("中", "34 至 66"), ("高", "67 及以上"),
     ]
 
     var body: some View {
@@ -75,11 +75,11 @@ private struct StressBandsCard: View {
         let colors = theme.colors
         let hue = theme.aspects[.mind].identity.color
         let total = max(1, minutes?.reduce(0, +) ?? 1)
-        let caption = wake.map { "Waking hours, \(ScoreMath.clock($0)) to now" } ?? "Today"
+        let caption = wake.map { "清醒时间：\(ScoreMath.clock($0)) 至现在" } ?? "今天"
 
         SomaCard {
             VStack(alignment: .leading, spacing: 0) {
-                SomaCardHeader("Time in each band", caption: LocalizedStringResource(stringLiteral: caption))
+                SomaCardHeader("各区间时长", caption: LocalizedStringResource(stringLiteral: caption))
                 if let minutes {
                     GeometryReader { proxy in
                         let usable = proxy.size.width - 6
@@ -113,7 +113,7 @@ private struct StressBandsCard: View {
                         .accessibilityElement(children: .combine)
                     }
                 } else {
-                    Text("No readings yet")
+                    Text("暂无记录")
                         .somaFont(type.caption)
                         .foregroundStyle(colors.inkSecondary.color)
                         .padding(.top, theme.metrics.spaceM)

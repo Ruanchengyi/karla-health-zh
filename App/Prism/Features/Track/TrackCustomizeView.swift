@@ -314,7 +314,7 @@ struct TrackRitualStepSheet: View {
                     .padding(metrics.cardPadding)
                     .background(RoundedRectangle(cornerRadius: metrics.cardCornerRadius, style: .continuous).fill(colors.surface.color))
 
-                    TrackEyebrow("Glyph")
+                    TrackEyebrow(String(localized: "Glyph"))
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: metrics.journalTileSpacing), count: 6),
                               spacing: metrics.journalTileSpacing) {
                         ForEach(TrackRitualStore.stepGlyphs) { kind in

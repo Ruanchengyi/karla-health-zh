@@ -248,7 +248,7 @@ private struct BodyEmptyTile: View {
         let shape = RoundedRectangle(cornerRadius: metrics.cardCornerRadius, style: .continuous)
 
         VStack(alignment: .leading, spacing: metrics.cardHeaderSpacing) {
-            Text(verbatim: title)
+            Text(LocalizedStringResource(stringLiteral: title))
                 .somaFont(theme.typography.eyebrow)
                 .foregroundStyle(colors.inkSecondary.color)
                 .lineLimit(1)
@@ -259,7 +259,7 @@ private struct BodyEmptyTile: View {
         .background(shape.fill(colors.surface.color))
         .overlay(shape.strokeBorder(colors.inkPrimary.color.opacity(metrics.hairlineOpacity), lineWidth: 0.5))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: title))
+        .accessibilityLabel(Text(LocalizedStringResource(stringLiteral: title)))
         .accessibilityValue(Text(SomaFormat.notMeasured))
     }
 }
@@ -549,7 +549,7 @@ private struct BodyLegendChip: View {
             Circle()
                 .fill(color)
                 .frame(width: 7, height: 7)
-            Text(state.title)
+            Text(LocalizedStringResource(stringLiteral: state.title))
                 .somaFont(theme.typography.caption)
                 .foregroundStyle(theme.colors.inkPrimary.color)
                 .lineLimit(1)
@@ -624,26 +624,26 @@ private struct BodyMoreRows: View {
             SomaBrowseGroup(rows, hasGlyphs: false) { row in
                 if let route = row.route {
                     NavigationLink(value: route) {
-                        SomaBrowseRow(title: row.title, detail: row.detail)
+                        SomaBrowseRow(title: String(localized: LocalizedStringResource(stringLiteral: row.title)), detail: row.detail)
                     }
                     .buttonStyle(.somaBrowseRow)
                 } else if let lab = row.lab {
                     NavigationLink(value: lab) {
-                        SomaBrowseRow(title: row.title, detail: row.detail)
+                        SomaBrowseRow(title: String(localized: LocalizedStringResource(stringLiteral: row.title)), detail: row.detail)
                     }
                     .buttonStyle(.somaBrowseRow)
                 } else if let metric = row.metric {
                     NavigationLink(value: metric) {
-                        SomaBrowseRow(title: row.title, detail: row.detail)
+                        SomaBrowseRow(title: String(localized: LocalizedStringResource(stringLiteral: row.title)), detail: row.detail)
                     }
                     .buttonStyle(.somaBrowseRow)
                 } else if let home = row.home {
                     NavigationLink(value: home) {
-                        SomaBrowseRow(title: row.title, detail: row.detail)
+                        SomaBrowseRow(title: String(localized: LocalizedStringResource(stringLiteral: row.title)), detail: row.detail)
                     }
                     .buttonStyle(.somaBrowseRow)
                 } else {
-                    SomaBrowseRow(title: row.title, detail: row.detail) {
+                    SomaBrowseRow(title: String(localized: LocalizedStringResource(stringLiteral: row.title)), detail: row.detail) {
                         isShowingBloodPanel = true
                     }
                 }

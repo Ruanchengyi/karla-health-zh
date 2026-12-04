@@ -55,7 +55,7 @@ struct TrackFastingView: View {
         let start = running?.start ?? plannedStart(now: now)
         let end = start.addingTimeInterval(length * 3600)
 
-        return TrackEntryPage(title: "Fasting") {
+        return TrackEntryPage(title: String(localized: "Fasting")) {
             SomaDayClock(
                 start: $startHour,
                 length: $length,

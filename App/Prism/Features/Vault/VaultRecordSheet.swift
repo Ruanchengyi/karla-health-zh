@@ -39,11 +39,11 @@ struct VaultRecordSheet: View {
                         meaning: nil
                     )
 
-                    section("Quality") {
+                    section("数据质量") {
                         SomaBrowseGroup([quality.level], hasGlyphs: false) { level in
                             HStack(spacing: metrics.browseRowSpacing) {
                                 VStack(alignment: .leading, spacing: metrics.readingRowLineGap) {
-                                    Text(MetricPageWords.quality(level) ?? String(localized: "Not known"))
+                                    Text(MetricPageWords.quality(level) ?? String(localized: "未知"))
                                         .somaFont(theme.typography.body)
                                         .foregroundStyle(theme.colors.inkPrimary.color)
                                     Text(quality.reason)
@@ -60,13 +60,13 @@ struct VaultRecordSheet: View {
                         }
                     }
 
-                    section("When") {
+                    section("时间") {
                         SomaBrowseGroup(Self.when(reading), hasGlyphs: false) { field in
                             SomaBrowseRow(title: field.title, detail: field.value, opensSomething: false)
                         }
                     }
 
-                    section("Source") {
+                    section("来源") {
                         SomaBrowseGroup(Self.source(reading), hasGlyphs: false) { field in
                             SomaBrowseRow(title: field.title, detail: field.value, opensSomething: false)
                         }
@@ -82,7 +82,7 @@ struct VaultRecordSheet: View {
 #endif
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button("完成") { dismiss() }
                 }
             }
         }

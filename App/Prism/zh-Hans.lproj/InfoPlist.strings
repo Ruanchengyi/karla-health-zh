@@ -1,0 +1,7 @@
+"NSHealthShareUsageDescription" = "经你允许，应用会在此设备上读取健康数据，用于展示你的身体状况。";
+"NSHealthUpdateUsageDescription" = "经你允许，应用会将你记录的体重、身高、饮水、饮食、正念时间和情绪保存到苹果健康。";
+"NSMotionUsageDescription" = "未佩戴手表时，应用会读取此 iPhone 的步数和运动数据，以记录你的日常活动。";
+"NSCameraUsageDescription" = "仅在你主动打开相机时，应用才会使用相机拍摄检验报告、试纸或身体测量照片。";
+"NSLocationWhenInUseUsageDescription" = "应用使用大致位置显示天气、紫外线和日出日落；如果你启用睡眠地点记录，也会在本机保存睡眠地点以比较睡眠情况。";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "如果你允许始终访问位置，应用会在本机记录睡眠地点，以便比较不同地点的睡眠情况。";
+"NSCalendarsFullAccessUsageDescription" = "应用读取日程的忙碌时间、名称和参会者，用于安排散步与呼吸练习，并比较会议与压力。它不会读取日程备注或地点。";

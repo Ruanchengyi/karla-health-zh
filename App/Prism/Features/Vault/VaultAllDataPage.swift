@@ -67,8 +67,8 @@ struct VaultAllDataPage: View {
                 if records.isEmpty && isFinished {
                     StateNote(
                         symbol: "tray",
-                        title: "No records yet",
-                        message: "Apple Health holds no \(type.title) records. They appear here as soon as a device or an app writes one."
+                        title: "暂无记录",
+                        message: "Apple 健康中没有\(type.title)记录。设备或 App 写入数据后会显示在这里。"
                     )
                 } else if records.isEmpty {
                     // The first page: the list's own shape, not a spinner.
@@ -85,7 +85,7 @@ struct VaultAllDataPage: View {
             .frame(maxWidth: .infinity)
         }
         .aspectWash(category?.aspect)
-        .navigationTitle("All readings")
+        .navigationTitle("所有记录")
 #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
 #endif
@@ -140,7 +140,7 @@ private struct VaultAllDataHead: View {
                 Text(title)
                     .somaFont(theme.typography.headline)
                     .foregroundStyle(colors.inkPrimary.color)
-                Text(unit.map { String(localized: "Newest first, in \($0)") } ?? String(localized: "Newest first"))
+                Text(unit.map { String(localized: "最新记录在前，单位：\($0)") } ?? String(localized: "最新记录在前"))
                     .somaFont(theme.typography.caption)
                     .foregroundStyle(colors.inkSecondary.color)
             }

@@ -195,7 +195,7 @@ private struct PulseTodayBuilder {
             heartCard: PulseToday.Card(
                 value: resting.latest.map { words.whole($0) },
                 summary: resting.latest.map { words.heartSummary(resting: $0, usual: resting.usual, lowest: lowest) }
-                    ?? "No resting heart rate recorded yet."
+                    ?? "暂无静息心率记录。"
             ),
             restingDays: (-13...0).map { resting.daily[day($0)] },
             restingBand: resting.band,
@@ -366,8 +366,8 @@ private struct PulseTodayBuilder {
         usualExercise: Double?
     ) -> (String, String) {
         guard !inputs.isEmpty else {
-            return ("Nothing to read yet.",
-                    "Apple Health holds no sleep, heart or activity for today. The page fills in as your watch and phone record them.")
+            return ("暂时没有数据。",
+                    "Apple 健康中还没有今天的睡眠、心率或活动数据。手表和手机记录后会显示在这里。")
         }
         let partName: String = switch words.part(of: now) {
         case .morning: "morning"
@@ -384,16 +384,16 @@ private struct PulseTodayBuilder {
                     "\(count) today, at \(words.list(when)), your heart up to \(words.whole(above)) above resting while you were still. Ten minutes of slow breathing and an early night help it settle.")
         case .mind:
             guard let current = variability.today, let usual = variability.usual else { break }
-            return ("Go gently today.",
-                    "Your HRV is \(words.whole(current)) ms, under your usual \(words.whole(usual)). Slow breathing and an early night help it recover.")
+            return ("今天可以轻松一些。",
+                    "你的心率变异性为 \(words.whole(current)) 毫秒，低于平时的 \(words.whole(usual)) 毫秒。可以尝试缓慢呼吸和早点休息。")
         case .sleep:
             guard let lastNight, let shortBy else { break }
             return (words.part(of: now) == .evening ? "Tonight decides tomorrow." : "A short night to make up.",
                     "You slept \(words.duration(lastNight.asleep)), \(words.span(shortBy)) under your usual. An earlier night gives most of it back.")
         case .heart:
             guard let latest = resting.latest, let usual = resting.usual else { break }
-            return ("Keep today light.",
-                    "Your resting heart rate is \(words.whole(latest)), \(words.whole(latest - usual)) above your usual. An easy day and a full night usually bring it down.")
+            return ("今天可以安排得轻松一些。",
+                    "你的静息心率为 \(words.whole(latest))，比平时高 \(words.whole(latest - usual))。可以考虑适当休息并保证睡眠。")
         case .activity:
             guard let exercise = inputs.exerciseToday, let usualExercise else { break }
             return ("A walk would help.",
@@ -419,7 +419,7 @@ private struct PulseTodayBuilder {
         ]
         let off = parts.filter { $0.insight.tone == .watch && $0.insight.position != nil && $0.insight.position != .within }
         guard let first = off.first else {
-            return ("A steady day.", "Sleep, mind and activity sit close to your usual.")
+            return ("今天比较平稳。", "睡眠、身心和活动数据接近你的平时水平。")
         }
         let gaps = off.map { "\($0.name.lowercased()) sits \($0.insight.position == .below ? "under" : "over") your usual" }
         let rest = parts.filter { part in !off.contains { $0.name == part.name } }.map { $0.name.lowercased() }

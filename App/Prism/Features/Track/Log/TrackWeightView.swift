@@ -27,7 +27,7 @@ struct TrackWeightView: View {
         let metrics = theme.metrics
         let shown = kilograms ?? last?.kilograms
 
-        TrackEntryPage(title: "Weight", scrolls: false) {
+        TrackEntryPage(title: String(localized: "Weight"), scrolls: false) {
             SomaReadout(shown.map(unit.text) , unit: unit.symbol, caption: TrackClock.dayAndTime(.now))
                 .padding(.top, metrics.leadSpacing)
 

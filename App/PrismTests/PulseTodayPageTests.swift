@@ -28,16 +28,16 @@ struct PulseTodayPageTests {
 
     @Test("The greeting follows the hour and the first name")
     func greeting() {
-        #expect(page(now: at(7, 42)).greeting == "Good morning, Alex.")
-        #expect(page(now: at(14)).greeting == "Good afternoon, Alex.")
-        #expect(page(now: at(21), name: nil).greeting == "Good evening.")
+        #expect(page(now: at(7, 42)).greeting == "早上好, Alex.")
+        #expect(page(now: at(14)).greeting == "下午好, Alex.")
+        #expect(page(now: at(21), name: nil).greeting == "晚上好.")
     }
 
     @Test("Before the first read the page says it is reading, never inventing a day")
     func pending() {
         let loading = page(now: at(8), status: .loading)
         #expect(loading.isPending)
-        #expect(loading.summary == "Reading last night from Apple Health.")
+        #expect(loading.summary == "正在从 Apple 健康读取昨晚的数据。")
     }
 
     @Test("Durations read as hours and minutes, the way every page writes them")

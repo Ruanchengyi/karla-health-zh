@@ -76,7 +76,7 @@ struct TrackWaterView: View {
 
             VStack(alignment: .leading, spacing: metrics.spaceS) {
                 HStack {
-                    TrackEyebrow("Today")
+                    TrackEyebrow(String(localized: "Today"))
                     Spacer()
                     Text(logged == nil ? "Goal \(TrackIntake.litres(goal)) L" : "\(TrackIntake.litres(today)) of \(TrackIntake.litres(goal)) L")
                         .somaFont(type.captionValue)

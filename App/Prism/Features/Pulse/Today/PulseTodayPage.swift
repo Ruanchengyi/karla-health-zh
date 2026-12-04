@@ -28,9 +28,9 @@ struct PulseTodayPage {
     var greeting: String {
         let hour = calendar.component(.hour, from: now)
         let part = switch hour {
-        case 4..<12: "Good morning"
-        case 12..<18: "Good afternoon"
-        default: "Good evening"
+        case 4..<12: "早上好"
+        case 12..<18: "下午好"
+        default: "晚上好"
         }
         guard let firstName, !firstName.isEmpty else { return "\(part)." }
         return "\(part), \(firstName)."
@@ -49,29 +49,29 @@ struct PulseTodayPage {
     var summary: String {
         switch status {
         case .unavailable:
-            return "This device has no Apple Health. The same page reads your real values on iPhone and iPad."
+            return "此设备不支持 Apple 健康。在 iPhone 和 iPad 上可读取实际数据。"
         case .failed(let message):
             return HealthProblemWords.message(detail: message)
         case .idle, .loading, .ready:
             break
         }
-        guard let today else { return "Reading last night from Apple Health." }
+        guard let today else { return "正在从 Apple 健康读取昨晚的数据。" }
         guard today.hasData else {
-            return "Apple Health has nothing for today yet. Readings appear here as your watch records them."
+            return "Apple 健康中暂时没有今天的数据。手表记录后，数据会显示在这里。"
         }
 
         var sentences: [String] = []
         if let night = today.night {
             sentences.append("You slept \(TodayFormat.duration(text: night.asleep)).")
         } else {
-            sentences.append("No sleep was recorded last night.")
+            sentences.append("昨晚没有睡眠记录。")
         }
 
         let hrv = insights[.heartRateVariability]?.insight.position
         let resting = insights[.restingHeartRate]?.insight.position
         switch (hrv, resting) {
         case (.within?, .within?):
-            sentences.append("HRV and resting heart rate are in your usual range.")
+            sentences.append("心率变异性和静息心率处于你的通常范围。")
         default:
             var off: [String] = []
             if let hrv, hrv != .within { off.append("HRV is \(hrv == .above ? "above" : "under") your usual") }
@@ -83,9 +83,9 @@ struct PulseTodayPage {
 
         if let recovery = scores?.recovery {
             let advice = switch ScoreMath.Band(recovery) {
-            case .high: "Today can take a hard session."
-            case .middle: "Keep training moderate today."
-            case .low: "Keep today easy."
+            case .high: "今天可以根据自身感受安排训练。"
+            case .middle: "今天可以考虑适度训练。"
+            case .low: "今天可以考虑轻松一些。"
             }
             sentences.append(advice)
         }
@@ -95,11 +95,11 @@ struct PulseTodayPage {
     // MARK: - The body
 
     var chest: [SomaBodyCallout] {
-        [callout(.respiratoryRate, title: "Breathing"), callout(.bloodOxygen, title: "Blood oxygen")]
+        [callout(.respiratoryRate, title: "呼吸频率"), callout(.bloodOxygen, title: "血氧")]
     }
 
     var heart: [SomaBodyCallout] {
-        [callout(.restingHeartRate, title: "Resting heart rate"), callout(.heartRateVariability, title: "HRV")]
+        [callout(.restingHeartRate, title: "静息心率"), callout(.heartRateVariability, title: "心率变异性")]
     }
 
     /// The wrist's temperature against its own usual: a skin reading means
@@ -127,12 +127,12 @@ struct PulseTodayPage {
 
     /// Where the figure's readings were measured.
     var figureCaption: String {
-        guard let night = today?.night else { return "Latest readings from Apple Health." }
+        guard let night = today?.night else { return "来自 Apple 健康的最新数据。" }
         return "Measured overnight by Apple Watch, \(night.bed) to \(night.woke)."
     }
 
     private var missingNote: String {
-        today?.night == nil ? "No reading last night" : "Not measured"
+        today?.night == nil ? "昨晚没有记录" : "未测量"
     }
 
     private func item(_ metric: InsightMetric) -> PulseInsightItem? { insights[metric] }

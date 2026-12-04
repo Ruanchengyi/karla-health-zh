@@ -32,7 +32,7 @@ struct SleepPage: View {
         let night = SleepNightSummary.make(scoring: page.stages, inBedStart: inputs?.inBedStart, parts: page.parts)
         let scale = Double(max(page.lead.scale, 1))
 
-        ScorePageScaffold(aspect: .sleep, title: "Last night") {
+        ScorePageScaffold(aspect: .sleep, title: "昨晚睡眠") {
             // The night's shape leads (owner, 2026-10-27), full bleed.
             SleepNightHypnogram(night: night)
                 .padding(.top, theme.metrics.heroTopPadding)
@@ -50,14 +50,14 @@ struct SleepPage: View {
 
             SomaCard {
                 VStack(alignment: .leading, spacing: theme.metrics.cardHeaderSpacing) {
-                    SomaCardHeader("Sleep quality")
+                    SomaCardHeader("睡眠质量")
                     SomaSleepGradeGrid(night?.grades ?? SleepNightSummary.grades([]))
                 }
             }
 
             SomaCard {
                 VStack(alignment: .leading, spacing: theme.metrics.cardPadding) {
-                    SomaCardHeader("Sleep stages")
+                    SomaCardHeader("睡眠阶段")
                     SomaStageBreakdown(night?.stages ?? [:])
                 }
             }
@@ -81,7 +81,7 @@ struct SleepPage: View {
 
             // With the scale above, the time to fall asleep is not printed a
             // second time among what moved the score.
-            ScoreUsualCard(title: "What moved it", aspect: .sleep,
+            ScoreUsualCard(title: "影响睡眠的因素", aspect: .sleep,
                            lines: night?.latency == nil ? page.lines : page.lines.filter { $0.title != "Fell asleep in" })
             if let move = page.move {
                 ScoreMoveCard(move: move, aspect: .sleep)
@@ -115,7 +115,7 @@ private struct SleepNightRead: View {
     var body: some View {
         SomaCard {
             VStack(alignment: .leading, spacing: theme.metrics.cardHeaderSpacing) {
-                Text("The night")
+                Text("昨晚")
                     .somaFont(theme.typography.eyebrow)
                     .foregroundStyle(theme.colors.inkSecondary.color)
                 ScoreParagraph(lead: lead.headline,
@@ -137,10 +137,10 @@ private struct SleepNeedCard: View {
     var body: some View {
         SomaCard {
             VStack(alignment: .leading, spacing: theme.metrics.cardHeaderSpacing) {
-                SomaCardHeader("Against your need")
+                SomaCardHeader("与睡眠需求对比")
                 SomaStatRow([
-                    SomaStat("Slept", value: SomaFormat.duration(asleep)),
-                    SomaStat("Needed", value: SomaFormat.duration(needHours.map { $0 * 3600 })),
+                    SomaStat("已睡", value: SomaFormat.duration(asleep)),
+                    SomaStat("所需", value: SomaFormat.duration(needHours.map { $0 * 3600 })),
                 ])
             }
         }
@@ -160,7 +160,7 @@ private struct SleepLead: View {
         let colors = theme.colors
 
         VStack(alignment: .leading, spacing: theme.metrics.cardHeaderSpacing) {
-            Text("Last night")
+            Text("昨晚")
                 .somaFont(type.callout)
                 .foregroundStyle(colors.inkSecondary.color)
             SomaNumber(asleepHours.map { TodayFormat.duration(seconds: $0 * 3600) }, type.metric)
@@ -177,17 +177,17 @@ private struct SleepLead: View {
 
     private var sentence: String {
         guard let asleepHours else {
-            return "No sleep was recorded last night. Wear your Apple Watch to bed with at least 30% battery."
+            return "昨晚没有睡眠记录。睡觉时请佩戴 Apple Watch，并保持至少 30% 的电量。"
         }
         var words = ""
         if let night {
-            words = "Asleep from \(ScoreMath.clock(night.bed)) to \(ScoreMath.clock(night.wake)). "
+            words = "睡眠时间：\(ScoreMath.clock(night.bed)) 至 \(ScoreMath.clock(night.wake))。"
         }
         guard let needHours else { return words }
         let gap = (needHours - asleepHours) * 3600
         let need = TodayFormat.duration(seconds: needHours * 3600)
-        if abs(gap) < 5 * 60 { return words + "That meets the \(need) you need." }
-        return words + "That is \(TodayFormat.span(seconds: abs(gap))) \(gap > 0 ? "under" : "over") the \(need) you need."
+        if abs(gap) < 5 * 60 { return words + "这基本达到了你所需的 \(need)。" }
+        return words + "比你所需的 \(need)\(gap > 0 ? "少" : "多") \(TodayFormat.span(seconds: abs(gap)))。"
     }
 }
 
@@ -209,15 +209,15 @@ private struct SleepTonightCard: View {
         let windDown = today.addingTimeInterval((day.windDownHour < 12 ? day.windDownHour + 24 : day.windDownHour) * 3600)
         let wake = TodayFormat.clock(hour: day.wakeHour, on: .now, calendar: .current)
 
-        ScoreSection(title: "Tonight") {
+        ScoreSection(title: "今晚") {
             SomaCard {
                 VStack(alignment: .leading, spacing: theme.metrics.cardSpacing) {
-                    Text(needHours.map { "Be in bed by \(bed.formatted(date: .omitted, time: .shortened)) to get your \(TodayFormat.duration(seconds: $0 * 3600))." }
-                         ?? "Be in bed by \(bed.formatted(date: .omitted, time: .shortened)).")
+                    Text(needHours.map { "建议在 \(bed.formatted(date: .omitted, time: .shortened)) 前上床，以获得 \(TodayFormat.duration(seconds: $0 * 3600)) 的睡眠。" }
+                         ?? "建议在 \(bed.formatted(date: .omitted, time: .shortened)) 前上床。")
                         .somaFont(type.title)
                         .foregroundStyle(colors.inkPrimary.color)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text("You usually wake at \(wake). A reminder at \(windDown.formatted(date: .omitted, time: .shortened)) leaves time to wind down.")
+                    Text("你通常在 \(wake) 醒来。设置 \(windDown.formatted(date: .omitted, time: .shortened)) 的提醒，可留出睡前放松时间。")
                         .somaFont(type.callout)
                         .foregroundStyle(colors.inkSecondary.color)
                         .fixedSize(horizontal: false, vertical: true)
@@ -225,14 +225,14 @@ private struct SleepTonightCard: View {
                         Task {
                             reminded = await ToolNotifier.remind(
                                 id: "sleep.windDown",
-                                title: String(localized: "Time to wind down"),
-                                body: String(localized: "In bed by \(bed.formatted(date: .omitted, time: .shortened)) gets you the sleep you need."),
+                                title: String(localized: "该准备休息了"),
+                                body: String(localized: "在 \(bed.formatted(date: .omitted, time: .shortened)) 前上床，有助于获得所需睡眠。"),
                                 at: windDown
                             )
                         }
                     } label: {
-                        Text(reminded == true ? "Reminder set for \(windDown.formatted(date: .omitted, time: .shortened))"
-                             : "Remind me at \(windDown.formatted(date: .omitted, time: .shortened))")
+                        Text(reminded == true ? "已设置 \(windDown.formatted(date: .omitted, time: .shortened)) 的提醒"
+                             : "在 \(windDown.formatted(date: .omitted, time: .shortened)) 提醒我")
                             .somaFont(type.headerTitle)
                             .foregroundStyle(colors.onAccent.color)
                             .frame(maxWidth: .infinity, minHeight: theme.metrics.minimumTapTarget + theme.metrics.cardHeaderSpacing)
@@ -243,7 +243,7 @@ private struct SleepTonightCard: View {
                     .disabled(reminded == true)
                     .sensoryFeedback(.success, trigger: reminded == true)
                     if reminded == false {
-                        Text("Notifications are off for Soma, or the time has passed. You can turn them on in Settings.")
+                        Text("通知已关闭或提醒时间已过。你可以在设置中开启通知。")
                             .somaFont(type.caption)
                             .foregroundStyle(colors.inkSecondary.color)
                     }
@@ -278,22 +278,22 @@ struct SleepDebtSheet: View {
         }
         let average = ScoreMath.mean(detail.sleepHours.suffix(nights))
 
-        ScoreSheet(eyebrow: "Sleep · Debt", title: "Sleep debt") {
-            ScoreFigure(value: debt.value, unit: "over 14 nights")
+        ScoreSheet(eyebrow: "睡眠 · 睡眠债", title: "睡眠债") {
+            ScoreFigure(value: debt.value, unit: "最近 14 晚")
             ScoreParagraph(lead: debt.headline, rest: debt.reason)
             SomaSegmentedControl(segments: [SomaSegment(id: 7, title: "7 nights"), SomaSegment(id: 30, title: "30 nights"),
                                             SomaSegment(id: 90, title: "90 nights")], selection: $nights)
             SomaCard {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Asleep against your need")
+                    Text("实际睡眠与所需睡眠")
                         .somaFont(theme.typography.eyebrow)
                         .foregroundStyle(theme.colors.inkSecondary.color)
-                    ScoreFigure(value: average.map(ScoreMath.hoursMinutes), unit: "a night, on average")
+                    ScoreFigure(value: average.map(ScoreMath.hoursMinutes), unit: "每晚平均")
                     ScoreStageColumns(nights: columns, need: scores?.sleepNeedHours ?? 8, aspect: .sleep)
                 }
             }
-            ScoreTrendCard(caption: "Last night included", rows: debt.rows,
-                           note: "Each row compares the week’s debt now with the week’s debt then.")
+            ScoreTrendCard(caption: "包含昨晚", rows: debt.rows,
+                           note: "每行对比当前与对应时间的一周睡眠债。")
             ScoreAbout(lead: "What 14 nights fell short of your need.",
                        rest: "Your need, \(debt.need), is your own nights pulled toward eight hours. A long night pays some back.",
                        symbol: "hourglass", hue: .sleep)
@@ -318,15 +318,15 @@ struct NightDipSheet: View {
         let yesterday = Calendar.current.date(byAdding: .day, value: -1, to: Date()) ?? Date()
         let logged = journal.day(yesterday).tags
 
-        ScoreSheet(eyebrow: "Sleep · Heart", title: "Night dip") {
+        ScoreSheet(eyebrow: "睡眠 · 心率", title: "夜间心率下降") {
             ScoreFigure(value: today.map { "\(Int($0.percent.rounded()))%" },
-                        unit: today.map { $0.band.rawValue } ?? "no reading")
-            ScoreParagraph(lead: dip?.headline ?? "Night dip needs your watch at night.",
-                           rest: dip?.reason ?? "It sets your sleeping heart rate against your resting baseline.")
+                        unit: today.map { $0.band.rawValue } ?? "暂无记录")
+            ScoreParagraph(lead: dip?.headline ?? "需要夜间佩戴手表才能查看心率下降情况。",
+                           rest: dip?.reason ?? "这里会将睡眠心率与你的静息心率基线进行对比。")
             ScoreStats(stats: [
-                SomaStat("Asleep bpm", value: today.map { ScoreMath.number($0.meanSleepingHR) }),
-                SomaStat("Resting bpm", value: dip?.restingHR.map { ScoreMath.number($0) }),
-                SomaStat("Usual dip", value: dip?.usualPercent.map { "\(Int($0.rounded()))%" }),
+                SomaStat("睡眠心率（次/分）", value: today.map { ScoreMath.number($0.meanSleepingHR) }),
+                SomaStat("静息心率（次/分）", value: dip?.restingHR.map { ScoreMath.number($0) }),
+                SomaStat("通常降幅", value: dip?.usualPercent.map { "\(Int($0.rounded()))%" }),
             ])
             SomaChartCard(eyebrow: "Sleeping heart rate", value: today.map { ScoreMath.number($0.lowest) }, unit: "bpm lowest",
                           note: today.map { "Reached at \(ScoreMath.clock($0.lowestAt))." } ?? "Your watch’s heart readings through the night draw here.") {
@@ -339,7 +339,7 @@ struct NightDipSheet: View {
                                  labels: [ScoreMath.clock(night.start), ScoreMath.clock(night.end)],
                                  marker: today.map { ($0.lowestAt.timeIntervalSince(night.start) / span, $0.lowest) })
                 } else {
-                    ScoreEmptyPlot(message: "No heart readings last night.")
+                    ScoreEmptyPlot(message: "昨晚没有心率记录。")
                 }
             }
             SomaCard {
@@ -400,13 +400,13 @@ struct BreathingSheet: View {
     var body: some View {
         let page = ScorePages.breathing(inputs)
 
-        ScoreSheet(eyebrow: "Sleep · Breathing", title: "Breathing rate") {
-            ScoreFigure(value: page.value.map { ScoreMath.number($0, decimals: 1) }, unit: "breaths a minute, asleep")
+        ScoreSheet(eyebrow: "睡眠 · 呼吸", title: "呼吸频率") {
+            ScoreFigure(value: page.value.map { ScoreMath.number($0, decimals: 1) }, unit: "睡眠时每分钟呼吸次数")
             ScoreParagraph(lead: page.headline,
                            rest: page.usual.map { "Your usual is \(ScoreMath.number($0.low, decimals: 1)) to \(ScoreMath.number($0.high, decimals: 1)). " + page.reason } ?? page.reason)
             SomaCard {
                 VStack(alignment: .leading, spacing: theme.metrics.spaceM) {
-                    Text("Overnight signals")
+                    Text("夜间指标")
                         .somaFont(theme.typography.eyebrow)
                         .foregroundStyle(theme.colors.inkSecondary.color)
                     ScoreFigure(value: "\(page.inRange) of \(page.signals.count)", unit: "in range")

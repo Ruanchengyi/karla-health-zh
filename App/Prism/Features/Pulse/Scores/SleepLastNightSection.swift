@@ -59,7 +59,7 @@ struct SleepNightHypnogram: View {
             SomaHypnogram(fullBleed: night.runs)
         } else {
             SomaCard {
-                ScoreEmptyPlot(message: "Stages draw here from a night your watch records.")
+                ScoreEmptyPlot(message: "手表记录睡眠后，此处会显示睡眠阶段。")
             }
         }
     }

@@ -22,9 +22,9 @@ struct SleepNightFacts: View {
         case heart, stages, context
         var title: LocalizedStringResource {
             switch self {
-            case .heart: "Heart"
-            case .stages: "Stages"
-            case .context: "Context"
+            case .heart: "心率"
+            case .stages: "睡眠阶段"
+            case .context: "睡眠情况"
             }
         }
     }
@@ -96,14 +96,14 @@ struct SleepNightFacts: View {
             let beats = (inputs?.lastNightBeats ?? []).map(\.value).filter { $0 > 0 }
             let today = dip?.today
             return [
-                Fact(symbol: "heart.fill", title: "Average heart rate",
+                Fact(symbol: "heart.fill", title: "平均心率",
                      value: today.map { "\(ScoreMath.number($0.meanSleepingHR)) bpm" }, tint: heart),
-                Fact(symbol: "heart.fill", title: "Heart rate range",
+                Fact(symbol: "heart.fill", title: "心率范围",
                      value: beats.min().flatMap { low in beats.max().map { "\(ScoreMath.number(low)) to \(ScoreMath.number($0)) bpm" } },
                      tint: heart),
-                Fact(symbol: "arrow.down.heart.fill", title: "Lowest at",
+                Fact(symbol: "arrow.down.heart.fill", title: "最低时间",
                      value: today.map { ScoreMath.clock($0.lowestAt, calendar: calendar) }, tint: heart),
-                Fact(symbol: "chart.line.downtrend.xyaxis", title: "Night dip",
+                Fact(symbol: "chart.line.downtrend.xyaxis", title: "夜间心率下降",
                      value: today.map { "\(Int($0.percent.rounded()))%" }, tint: heart),
             ]
         case .stages:
@@ -127,10 +127,10 @@ struct SleepNightFacts: View {
             let center = ScoreMath.median(temperature.dropLast())
             let lastTemp = temperature.last ?? nil
             return [
-                Fact(symbol: "moon.stars.fill", title: "Bedtime", value: night.map { ScoreMath.clock($0.bed, calendar: calendar) }),
-                Fact(symbol: "sunrise.fill", title: "Wake time", value: night.map { ScoreMath.clock($0.wake, calendar: calendar) }),
-                Fact(symbol: "eye.fill", title: "Woke up", value: night == nil ? nil : (wakes == 1 ? "Once" : "\(wakes) times")),
-                Fact(symbol: "thermometer.medium", title: "Wrist temperature",
+                Fact(symbol: "moon.stars.fill", title: "上床时间", value: night.map { ScoreMath.clock($0.bed, calendar: calendar) }),
+                Fact(symbol: "sunrise.fill", title: "醒来时间", value: night.map { ScoreMath.clock($0.wake, calendar: calendar) }),
+                Fact(symbol: "eye.fill", title: "醒来次数", value: night == nil ? nil : "\(wakes) 次"),
+                Fact(symbol: "thermometer.medium", title: "手腕温度",
                      value: lastTemp.flatMap { t in center.map { "\(ScoreMath.signed(t - $0, decimals: 1)) °C" } }),
             ]
         }
@@ -152,7 +152,7 @@ struct SleepTrendList: View {
         let shown = rows.filter { $0.value != nil || $0.values.contains { $0 != nil } }
         if !shown.isEmpty {
             VStack(alignment: .leading, spacing: theme.metrics.cardSpacing) {
-                ScoreSectionTitle(text: "Trends")
+                ScoreSectionTitle(text: "趋势")
                 // Two tiles a row where the width holds them.
                 SomaCardColumns {
                     ForEach(shown) { row in
@@ -182,10 +182,10 @@ struct SleepTrendList: View {
         case .normal: .normal
         case .above: .above
         case .below: .below
-        case .earlier: .worded("Earlier than usual", .neutral)
-        case .later: .worded("Later than usual", .neutral)
-        case .debt: .worded("Debt", .watch)
-        case .noDebt: .worded("No debt", .good)
+        case .earlier: .worded("比平时早", .neutral)
+        case .later: .worded("比平时晚", .neutral)
+        case .debt: .worded("睡眠不足", .watch)
+        case .noDebt: .worded("睡眠充足", .good)
         case .none: .none
         }
     }

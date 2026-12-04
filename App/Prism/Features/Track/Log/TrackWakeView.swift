@@ -30,7 +30,7 @@ struct TrackWakeView: View {
         let type = theme.typography
         let colors = theme.colors
 
-        TrackEntryPage(title: "Last night", scrolls: false) {
+        TrackEntryPage(title: String(localized: "Last night"), scrolls: false) {
             Text("How did you wake?")
                 .somaFont(type.headline)
                 .foregroundStyle(colors.inkPrimary.color)

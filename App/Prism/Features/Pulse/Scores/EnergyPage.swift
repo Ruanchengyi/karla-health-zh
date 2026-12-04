@@ -25,7 +25,7 @@ struct EnergyPage: View {
         let scores = health.scores
         let page = ScorePages.energy(scores)
 
-        ScorePageScaffold(aspect: .mind, title: "Energy") {
+        ScorePageScaffold(aspect: .mind, title: "精力") {
             EnergyBankColumn(scores: scores, inputs: inputs, page: page,
                              showsHistory: { showsHistory = true }, showsInfo: { showsInfo = true })
         }
@@ -56,7 +56,7 @@ struct EnergyBankColumn: View {
             SomaCard {
                 VStack(alignment: .leading, spacing: theme.metrics.cardSpacing) {
                     HStack(alignment: .firstTextBaseline) {
-                        Text("Today")
+                        Text("今天")
                             .somaFont(theme.typography.cardTitle)
                             .foregroundStyle(theme.colors.inkPrimary.color)
                             .accessibilityAddTraits(.isHeader)
@@ -69,7 +69,7 @@ struct EnergyBankColumn: View {
             }
             SomaCard {
                 VStack(alignment: .leading, spacing: 0) {
-                    Text("What moved it")
+                    Text("影响因素")
                         .somaFont(theme.typography.cardTitle)
                         .foregroundStyle(theme.colors.inkPrimary.color)
                         .accessibilityAddTraits(.isHeader)
@@ -104,14 +104,14 @@ private struct EnergyHero: View {
         VStack(alignment: .leading, spacing: theme.metrics.leadSpacing) {
             SomaEnergyGauge(level: page.lead.value, line: page.lead.value == nil ? nil : page.lead.headline)
             HStack(spacing: theme.metrics.cardSpacing) {
-                EnergyFact(lead: "Woke with", level: page.opened, at: page.openedAt)
+                EnergyFact(lead: "醒来时", level: page.opened, at: page.openedAt)
                 if let versusYesterday, versusYesterday != 0 {
                     HStack(spacing: theme.metrics.trendMarkSpacing) {
                         SomaTrendMark(trend: versusYesterday > 0 ? .up : .down)
                         Text(verbatim: "\(abs(versusYesterday))")
                             .somaFont(type.captionValue)
                             .foregroundStyle(colors.inkPrimary.color)
-                        Text("vs yesterday")
+                        Text("与昨天相比")
                             .somaFont(type.caption)
                             .foregroundStyle(colors.inkSecondary.color)
                     }
@@ -129,7 +129,7 @@ private struct EnergyHigh: View {
     let at: Date?
 
     var body: some View {
-        EnergyFact(lead: "Highest", level: level, at: at)
+        EnergyFact(lead: "最高", level: level, at: at)
     }
 }
 
@@ -190,15 +190,15 @@ private struct EnergyLinks: View {
 
         VStack(spacing: spacing) {
             HStack(spacing: spacing) {
-                EnergyReadingTile(route: .peakWindow, title: "Peak window", value: peak)
-                EnergyReadingTile(route: .stress, title: "Stress", value: stress.map(String.init))
+                EnergyReadingTile(route: .peakWindow, title: "高峰时段", value: peak)
+                EnergyReadingTile(route: .stress, title: "压力", value: stress.map(String.init))
             }
             .fixedSize(horizontal: false, vertical: true)
 
             SomaBrowseGroup([Row.history, .info]) { row in
                 switch row {
                 case .history:
-                    SomaBrowseRow(symbol: "chart.bar", title: "History", action: showsHistory)
+                    SomaBrowseRow(symbol: "chart.bar", title: "历史记录", action: showsHistory)
                 case .info:
                     SomaBrowseRow(symbol: "info.circle", title: "How it\u{2019}s built", action: showsInfo)
                 }
@@ -241,7 +241,7 @@ private struct EnergyReadingTile: View {
             .background(colors.surface.color, in: .rect(cornerRadius: metrics.cardCornerRadius, style: .continuous))
         }
         .accessibilityLabel(Text(title))
-        .accessibilityValue(Text(value ?? "Not measured"))
+        .accessibilityValue(Text(value ?? "未测量"))
     }
 }
 
@@ -360,10 +360,10 @@ struct EnergyHistorySheet: View {
         let type = theme.typography
         let colors = theme.colors
 
-        ScoreSheet(eyebrow: "Energy", title: "Last 30 days") {
+        ScoreSheet(eyebrow: "精力", title: "最近 30 天") {
             HStack(spacing: theme.metrics.cardSpacing) {
-                EnergyAverage(title: "Morning", value: ScoreMath.mean(mornings))
-                EnergyAverage(title: "Evening", value: ScoreMath.mean(ends))
+                EnergyAverage(title: "早上", value: ScoreMath.mean(mornings))
+                EnergyAverage(title: "晚上", value: ScoreMath.mean(ends))
             }
             SomaCard {
                 VStack(spacing: 8) {
@@ -371,7 +371,7 @@ struct EnergyHistorySheet: View {
                     HStack {
                         Text("30 days ago")
                         Spacer()
-                        Text("Today")
+                        Text("今天")
                     }
                     .somaFont(type.caption)
                     .foregroundStyle(colors.inkSecondary.color)

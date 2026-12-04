@@ -68,7 +68,7 @@ struct PulseWording {
 
     /// The title over the moves: they are for what is left of the day.
     func movesTitle(at date: Date) -> String {
-        part(of: date) == .evening ? "Tonight" : "For today"
+        part(of: date) == .evening ? "今晚" : "今日建议"
     }
 
     // MARK: - The orb
@@ -76,12 +76,12 @@ struct PulseWording {
     /// The move written on an aspect's orb, in two words.
     static func orbMove(_ aspect: SomaAspect) -> LocalizedStringResource {
         switch aspect {
-        case .body: "Stand tall"
-        case .mind: "Slow down"
-        case .sleep: "Wind down"
-        case .heart: "Ease off"
-        case .gut: "Eat early"
-        case .activity: "Move now"
+        case .body: "舒展身体"
+        case .mind: "放慢节奏"
+        case .sleep: "准备休息"
+        case .heart: "适当放松"
+        case .gut: "早点吃饭"
+        case .activity: "动一动"
         }
     }
 
@@ -104,8 +104,8 @@ struct PulseWording {
     // MARK: - Events
 
     func wokeUp(_ night: PulseNight) -> String {
-        guard let deep = night.deep else { return "Slept \(duration(night.asleep))." }
-        return "Slept \(duration(night.asleep)), \(duration(deep)) of deep sleep."
+        guard let deep = night.deep else { return "睡眠 \(duration(night.asleep))。" }
+        return "睡眠 \(duration(night.asleep))，其中深睡 \(duration(deep))。"
     }
 
     func workout(_ workout: PulseWorkout) -> String {
@@ -125,50 +125,50 @@ struct PulseWording {
     }
 
     func peak(_ peak: PulsePeak) -> String {
-        "Heart at \(whole(peak.peak)) while still, \(whole(peak.above)) above resting."
+        "静止时心率为 \(whole(peak.peak))，比静息心率高 \(whole(peak.above))。"
     }
 
     func now(steps: Double?, exercise: Double?) -> String {
         switch (steps, exercise) {
         case let (steps?, exercise?):
-            "\(whole(steps)) steps and \(duration(exercise * 60)) of exercise so far."
+            "截至目前走了 \(whole(steps)) 步，锻炼了 \(duration(exercise * 60))。"
         case let (steps?, nil):
-            "\(whole(steps)) steps so far."
+            "截至目前走了 \(whole(steps)) 步。"
         case let (nil, exercise?):
-            "\(duration(exercise * 60)) of exercise so far."
+            "截至目前锻炼了 \(duration(exercise * 60))。"
         case (nil, nil):
-            "Nothing recorded yet today."
+            "今天暂无记录。"
         }
     }
 
     // MARK: - Cards
 
     func sleepSummary(_ night: PulseNight?, week: [PulseNight]) -> String {
-        guard let night else { return "No night recorded yet." }
-        let deep = night.deep.map { ", \(duration($0)) deep." } ?? "."
+        guard let night else { return "暂无睡眠记录。" }
+        let deep = night.deep.map { "，深睡 \(duration($0))。" } ?? "。"
         let others = week.filter { $0.day != night.day }
-        guard others.count >= 2 else { return "Asleep \(duration(night.asleep))" + deep }
+        guard others.count >= 2 else { return "睡眠 \(duration(night.asleep))" + deep }
         if night.asleep >= (others.map(\.asleep).max() ?? 0) {
-            return "Your longest night this week" + deep
+            return "这是你本周睡得最长的一晚" + deep
         }
         let average = others.map(\.asleep).reduce(0, +) / Double(others.count)
         let gap = night.asleep - average
-        if abs(gap) < 10 * 60 { return "Close to your week's average" + deep }
-        return "\(span(abs(gap))) \(gap < 0 ? "under" : "over") your week's average" + deep
+        if abs(gap) < 10 * 60 { return "接近本周平均水平" + deep }
+        return "比本周平均水平\(gap < 0 ? "少" : "多") \(span(abs(gap)))" + deep
     }
 
     func heartSummary(resting: Double, usual: Double?, lowest: (value: Double, at: Date)?) -> String {
         var line: String
         if let usual {
             let gap = (resting - usual).rounded()
-            line = abs(gap) < 2 ? "Close to your usual" : "\(whole(abs(gap))) \(gap < 0 ? "below" : "above") your usual"
+            line = abs(gap) < 2 ? "接近平时水平" : "比平时\(gap < 0 ? "低" : "高") \(whole(abs(gap)))"
         } else {
-            line = "Your usual needs a few more days"
+            line = "再记录几天后即可计算你的平时水平"
         }
         if let lowest {
-            line += ", lowest at \(time(lowest.at)) last night."
+            line += "，昨晚最低值出现在 \(time(lowest.at))。"
         } else {
-            line += "."
+            line += "。"
         }
         return line
     }
@@ -177,7 +177,7 @@ struct PulseWording {
     /// known that reading is what is missing, so the line says so; with
     /// neither there is nothing to ask for yet.
     func bodySummary(age: Int?) -> String? {
-        age == nil ? nil : "Needs a VO2 max reading."
+        age == nil ? nil : "需要最大摄氧量记录。"
     }
 
     /// A 0 to 100 score as the row prints it.
@@ -187,13 +187,13 @@ struct PulseWording {
 
     /// The line under the energy bank: what it is made of, or what fills it.
     func energyNote(_ scores: SomaScores?) -> String {
-        guard let scores else { return "Reading ninety days of Apple Health to work out your energy." }
+        guard let scores else { return "正在读取 Apple 健康最近 90 天的数据，以计算你的精力。" }
         guard scores.energy != nil else {
-            return "Energy fills in once Apple Health holds a night of sleep to charge from."
+            return "Apple 健康记录了一晚睡眠后，这里会显示精力数据。"
         }
-        var note = "Charged by last night's sleep, spent by the hours awake and today's activity."
+        var note = "昨晚的睡眠补充精力，清醒时间和今天的活动会消耗精力。"
         if let stress = scores.stress {
-            note += " Stress today is \(score(stress)) of 100."
+            note += " 今天的压力分数为 \(score(stress))，满分 100。"
         }
         return note
     }

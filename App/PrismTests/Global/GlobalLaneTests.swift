@@ -52,10 +52,10 @@ struct GlobalLaneTests {
 
     @Test("Unwell or resting holds a hard session back in Ask")
     func statusShapesTraining() {
-        let unwell = Ask.answer(to: "Can I train hard tomorrow?", facts: AskFacts(status: .unwell))
-        #expect(unwell.lead == "I\u{2019}d keep tomorrow easy.")
+        let unwell = Ask.answer(to: "我明天可以高强度训练吗？", facts: AskFacts(status: .unwell))
+        #expect(unwell.lead == "建议明天适当放轻松。")
         let ready = AskFacts(variability: "60", sleep: "7:40", status: .resting)
-        #expect(Ask.answer(to: "Can I train hard tomorrow?", facts: ready).rest?.contains("planned rest") == true)
+        #expect(Ask.answer(to: "我明天可以高强度训练吗？", facts: ready).rest?.contains("计划休息") == true)
     }
 
     // MARK: Reminders

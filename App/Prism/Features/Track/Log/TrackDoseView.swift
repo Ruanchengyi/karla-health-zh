@@ -192,7 +192,7 @@ struct TrackDoseView: View {
             .filter { $0.supplementID == nil }
 
         VStack(alignment: .leading, spacing: metrics.cardSpacing) {
-            TrackEyebrow("In Apple Health")
+            TrackEyebrow(String(localized: "In Apple Health"))
             SomaCard {
                 VStack(spacing: metrics.cardSpacing) {
                     ForEach(onlyInHealth) { entry in
@@ -265,7 +265,7 @@ struct TrackDoseView: View {
         return Group {
             if !due.isEmpty {
                 VStack(alignment: .leading, spacing: metrics.cardSpacing) {
-                    TrackEyebrow("Today")
+                    TrackEyebrow(String(localized: "Today"))
                     ZStack(alignment: .top) {
                         Rectangle()
                             .fill(colors.inkPrimary.color.opacity(metrics.browseSeparatorOpacity))

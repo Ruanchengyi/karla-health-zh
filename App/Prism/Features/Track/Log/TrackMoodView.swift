@@ -67,7 +67,7 @@ struct TrackMoodView: View {
     }
 
     var body: some View {
-        TrackEntryPage(title: "Mood") {
+        TrackEntryPage(title: String(localized: "Mood")) {
             TrackMoodForm(scope: scope, valence: $valence, words: $words, contexts: $contexts)
         } footer: {
             SomaActionButton("Log it") { save() }

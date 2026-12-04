@@ -1,0 +1,35 @@
+workflows:
+  prism-app-checks:
+    name: Prism unsigned app checks
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build and test on iPhone simulator
+        script: |
+          xcodebuild test -project App/Prism.xcodeproj -scheme Prism \
+            -destination 'platform=iOS Simulator,name=iPhone 18 Pro' \
+            -only-testing:PrismTests -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO
+      - name: Build for macOS
+        script: |
+          xcodebuild build -project App/Prism.xcodeproj -scheme Prism \
+            -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO
+      - name: Build for visionOS
+        script: |
+          xcodebuild build -project App/Prism.xcodeproj -scheme Prism \
+            -destination 'generic/platform=visionOS' CODE_SIGNING_ALLOWED=NO
+
+  prism-package-checks:
+    name: Prism package tests
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    environment:
+      xcode: latest
+    scripts:
+      - name: Test SomaUI
+        script: cd Packages/SomaUI && swift test
+      - name: Test WellnessKit
+        script: cd Packages/WellnessKit && swift test
+      - name: Test SomaWidgetKit
+        script: cd App/SomaWidgetKit && swift test

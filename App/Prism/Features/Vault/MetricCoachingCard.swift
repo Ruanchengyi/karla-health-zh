@@ -26,7 +26,7 @@ struct MetricCoachingCard: View {
         SomaCard {
             VStack(alignment: .leading, spacing: metrics.cardSpacing) {
                 VStack(alignment: .leading, spacing: metrics.scoreLabelSpacing) {
-                    Text("Coaching")
+                    Text("健康建议")
                         .somaFont(type.headline)
                         .foregroundStyle(colors.inkPrimary.color)
                         .accessibilityAddTraits(.isHeader)
@@ -60,7 +60,7 @@ struct MetricCoachingCard: View {
 
                 if !advice.helps.isEmpty {
                     VStack(alignment: .leading, spacing: metrics.spaceXS) {
-                        Text("What helps")
+                        Text("可以尝试")
                             .somaFont(type.caption)
                             .foregroundStyle(colors.inkSecondary.color)
                             .accessibilityAddTraits(.isHeader)
@@ -97,7 +97,7 @@ struct MetricCoachingCard: View {
             }
         } label: {
             HStack(spacing: metrics.spaceS) {
-                Text("Details")
+                Text("详情")
                     .somaFont(type.callout)
                     .foregroundStyle(colors.inkSecondary.color)
                 Spacer(minLength: 0)
@@ -110,7 +110,7 @@ struct MetricCoachingCard: View {
             .contentShape(.rect)
         }
         .buttonStyle(.somaGlassPressDim)
-        .accessibilityValue(Text(showsDetails ? "Shown" : "Hidden"))
+        .accessibilityValue(Text(showsDetails ? "已展开" : "已收起"))
 
         if showsDetails {
             VStack(alignment: .leading, spacing: metrics.spaceS) {
@@ -120,7 +120,7 @@ struct MetricCoachingCard: View {
                         .foregroundStyle(colors.inkPrimary.color)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                Text("Source: \(advice.source). Not medical advice.")
+                Text("来源：\(advice.source)。不构成医疗建议。")
                     .somaFont(type.caption)
                     .foregroundStyle(colors.inkSecondary.color)
                     .fixedSize(horizontal: false, vertical: true)

@@ -43,7 +43,7 @@ struct TrackIntakeView: View {
         let goal = log.waterGoalMl
         let scale = max(goal, total)
 
-        return TrackEntryPage(title: "Today") {
+        return TrackEntryPage(title: String(localized: "Today")) {
             ZStack(alignment: .top) {
                 SomaVessel(fill: total / scale, aspect: .mind, marks: marks(drinks, scale: scale))
                     .frame(height: metrics.vesselHeight * 1.2)

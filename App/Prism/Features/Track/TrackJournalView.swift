@@ -552,7 +552,7 @@ private struct TrackFeelingRow: View {
         SomaCard {
             VStack(alignment: .leading, spacing: metrics.spaceXS) {
                 HStack(alignment: .firstTextBaseline) {
-                    TrackEyebrow("How you felt")
+                    TrackEyebrow(String(localized: "How you felt"))
                     Spacer(minLength: metrics.cardSpacing)
                     SomaNumber(feeling.map { TrackJournal.feelingLabels[$0] }, theme.typography.caption)
                         .foregroundStyle(feeling.map { SomaFeelingScale.color($0, theme: theme) } ?? colors.inkSecondary.color)
@@ -590,7 +590,7 @@ private struct TrackFeelMeasureCard: View {
         SomaCard {
             VStack(alignment: .leading, spacing: metrics.cardSpacing) {
                 HStack(alignment: .firstTextBaseline, spacing: metrics.spaceXS) {
-                    TrackEyebrow("Feel and measure")
+                    TrackEyebrow(String(localized: "Feel and measure"))
                     Spacer(minLength: metrics.cardSpacing)
                     SomaNumber(enough ? "\(agreed)/\(points.count)" : nil, type.metricCompact)
                         .monospacedDigit()
@@ -692,7 +692,7 @@ private struct TrackEffectsCard: View {
         SomaCard {
             VStack(alignment: .leading, spacing: metrics.cardSpacing) {
                 HStack(alignment: .firstTextBaseline) {
-                    TrackEyebrow("What your tags do")
+                    TrackEyebrow(String(localized: "What your tags do"))
                     Spacer(minLength: metrics.cardSpacing)
                     Text("\(TrackJournal.effectDays) d")
                         .somaFont(type.caption)

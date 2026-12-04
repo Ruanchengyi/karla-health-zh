@@ -27,9 +27,9 @@ struct TrackHealthAccess: Equatable, Sendable {
 
         var text: String {
             switch self {
-            case .on: "On"
-            case .notAsked: "Not asked"
-            case .inHealth: "In Health"
+            case .on: String(localized: "On")
+            case .notAsked: String(localized: "Not asked")
+            case .inHealth: String(localized: "In Health")
             }
         }
     }

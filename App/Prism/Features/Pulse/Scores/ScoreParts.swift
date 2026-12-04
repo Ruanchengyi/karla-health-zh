@@ -54,7 +54,7 @@ struct ScorePageScaffold<Content: View>: View {
                 Button {
                     showsGuide = true
                 } label: {
-                    Label("How to read this page", systemImage: "info.circle")
+                    Label("如何阅读此页面", systemImage: "info.circle")
                 }
             }
         }
@@ -181,12 +181,12 @@ struct ScoreGauge: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(lead.word ?? "No score yet"))
+        .accessibilityLabel(Text(lead.word ?? "暂无分数"))
         .accessibilityValue(accessibilityValue)
     }
 
     private var accessibilityValue: Text {
-        guard let value = lead.value else { return Text("Not measured") }
+        guard let value = lead.value else { return Text("未测量") }
         var read = Text("\(value) of \(lead.scale)")
         if let change = lead.change { read = Text("\(read), \(change)") }
         return read
@@ -296,7 +296,7 @@ struct ScoreFigure: View {
 /// A card of lines, each a value against the person's own usual band.
 struct ScoreUsualCard: View {
     let title: LocalizedStringResource
-    var caption: LocalizedStringResource = "Against your usual"
+    var caption: LocalizedStringResource = "与平时对比"
     let aspect: SomaAspect
     let lines: [ScoreMath.UsualLine]
 
@@ -429,17 +429,17 @@ struct ScoreTrendCard: View {
 
         SomaCard {
             VStack(alignment: .leading, spacing: 0) {
-                SomaCardHeader("Trend", caption: caption)
+                SomaCardHeader("趋势", caption: caption)
                 if rows.isEmpty {
-                    Text("The table fills in after two weeks of this score.")
+                    Text("记录两周后，此处将显示分数变化。")
                         .somaFont(type.caption)
                         .foregroundStyle(colors.inkSecondary.color)
                         .padding(.top, theme.metrics.spaceM)
                 } else {
                     HStack {
-                        Text("Period").frame(maxWidth: .infinity, alignment: .leading)
-                        Text("Change").frame(width: column, alignment: .trailing)
-                        Text("Direction").frame(width: column, alignment: .trailing)
+                        Text("时段").frame(maxWidth: .infinity, alignment: .leading)
+                        Text("变化").frame(width: column, alignment: .trailing)
+                        Text("方向").frame(width: column, alignment: .trailing)
                     }
                     .somaFont(type.caption)
                     .foregroundStyle(colors.inkSecondary.color)
@@ -523,7 +523,7 @@ struct ScoreMoveCard: View {
     @State private var reminded = false
 
     var body: some View {
-        let title: String? = actionTitle ?? (move.remindAt == nil ? nil : (reminded ? "Set" : "Remind me"))
+        let title: String? = actionTitle ?? (move.remindAt == nil ? nil : (reminded ? "已设置" : "提醒我"))
         SomaActionCard(
             eyebrow: move.eyebrow,
             title: move.title,
@@ -584,7 +584,7 @@ struct ScoreAbout: View {
     var hue: SomaHealthHue = .other
 
     var body: some View {
-        SomaExplainerSection("About") {
+        SomaExplainerSection("关于") {
             SomaExplainerRow(symbol: symbol, hue: hue, term: lead, line: rest)
         }
     }
@@ -782,7 +782,7 @@ struct ScoreSheet<Content: View>: View {
             .background(theme.colors.canvas.color.ignoresSafeArea())
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button("完成") { dismiss() }
                 }
             }
         }

@@ -77,8 +77,8 @@ struct ScoreDayBars: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Daily values"))
-        .accessibilityValue(Text(average.map { "Average \(Int($0.rounded()))" } ?? "No values yet"))
+        .accessibilityLabel(Text("每日数据"))
+        .accessibilityValue(Text(average.map { "平均 \(Int($0.rounded()))" } ?? "暂无数据"))
     }
 }
 
@@ -145,7 +145,7 @@ struct ScoreDayPager<Page: View>: View {
         let first = span.start
         let middle = calendar.date(byAdding: .day, value: (length - 1) / 2, to: first) ?? first
         let lastDay = calendar.date(byAdding: .day, value: length - 1, to: first) ?? first
-        return [first.formatted(format), middle.formatted(format), endsToday ? "Today" : lastDay.formatted(format)]
+        return [first.formatted(format), middle.formatted(format), endsToday ? "今天" : lastDay.formatted(format)]
     }
 
     /// The values of `indices` in `series`, an index outside it read as an
@@ -197,7 +197,7 @@ struct ScoreStems: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Each day against your usual"))
+        .accessibilityLabel(Text("每天与平时水平的对比"))
     }
 }
 
@@ -261,7 +261,7 @@ struct ScoreDayLine: View {
             if let ring { pen.ring(context, at: ring, color: hue) }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Line through the day"))
+        .accessibilityLabel(Text("全天变化曲线"))
     }
 }
 
@@ -311,14 +311,14 @@ struct ScoreStageColumns: View {
                 pen.rule(context, y: space.y(need), in: space.plot)
             }
             HStack(spacing: 12) {
-                legend("Deep", shades.deep)
-                legend("Core", shades.core)
-                legend("REM", shades.rem)
+                legend("深睡", shades.deep)
+                legend("核心睡眠", shades.core)
+                legend("快速眼动", shades.rem)
                 legend("Need \(ScoreMath.duration(hours: need))", nil)
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Time asleep each night, by stage"))
+        .accessibilityLabel(Text("每晚各睡眠阶段的时长"))
     }
 
     private func legend(_ title: String, _ color: Color?) -> some View {
@@ -370,7 +370,7 @@ struct ScoreSparkRow: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(title))
-        .accessibilityValue(Text(latest ?? "No reading"))
+        .accessibilityValue(Text(latest ?? "暂无记录"))
     }
 }
 
@@ -426,7 +426,7 @@ struct ScoreClockRing: View {
                 Text(ScoreMath.clock(windDown))
                     .somaFont(type.metric)
                     .foregroundStyle(colors.inkPrimary.color)
-                Text("wind down")
+                Text("睡前放松")
                     .somaFont(type.caption)
                     .foregroundStyle(colors.inkSecondary.color)
             }
@@ -434,7 +434,7 @@ struct ScoreClockRing: View {
         .frame(width: diameter, height: diameter)
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("Your day on a clock"))
+        .accessibilityLabel(Text("一天的时间安排"))
         .accessibilityValue(Text("Sleep \(ScoreMath.clock(sleepStart)) to \(ScoreMath.clock(sleepEnd)), wind down \(ScoreMath.clock(windDown))"))
     }
 }

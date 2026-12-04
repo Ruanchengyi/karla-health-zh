@@ -17,20 +17,20 @@ enum TrackQuickAdd: String, CaseIterable, Identifiable, Sendable {
 
     var title: String {
         switch self {
-        case .drink: "Drink"
-        case .meal: "Meal"
-        case .fast: "Fast"
-        case .mood: "Mood"
-        case .weight: "Weight"
-        case .breathe: "Breathe"
-        case .sauna: "Sauna"
-        case .coldPlunge: "Cold plunge"
-        case .evening: "Evening"
-        case .wake: "Woke"
-        case .supplement: "Supplement"
-        case .scan: "Scan"
-        case .bloodTest: "Blood test"
-        case .height: "Height"
+        case .drink: String(localized: "Drink")
+        case .meal: String(localized: "Meal")
+        case .fast: String(localized: "Fast")
+        case .mood: String(localized: "Mood")
+        case .weight: String(localized: "Weight")
+        case .breathe: String(localized: "Breathe")
+        case .sauna: String(localized: "Sauna")
+        case .coldPlunge: String(localized: "Cold plunge")
+        case .evening: String(localized: "Evening")
+        case .wake: String(localized: "Woke")
+        case .supplement: String(localized: "Supplement")
+        case .scan: String(localized: "Scan")
+        case .bloodTest: String(localized: "Blood test")
+        case .height: String(localized: "Height")
         }
     }
 

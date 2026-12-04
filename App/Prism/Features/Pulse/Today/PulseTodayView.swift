@@ -159,7 +159,7 @@ private struct PulseLead: View {
                 .accessibilityLabel(Text(now.label))
                 .accessibilityAddTraits(.isButton)
                 .accessibilityAction { open(ScoreRoute.aspect(now.aspect)) }
-                .accessibilityAction(named: "Add to today") { quickAdd = .quickAdd }
+                .accessibilityAction(named: "添加到今天") { quickAdd = .quickAdd }
                 .homeSheets($quickAdd)
 
             // One tap on a score opens its page, zooming out of its dial.
@@ -248,13 +248,13 @@ private struct PulseHeadline: View {
     private var words: (title: String, reason: String) {
         switch status {
         case .unavailable:
-            return ("No Health store here.",
-                    "This device has no Apple Health. The same page reads real values on iPhone and iPad.")
+            return ("此设备没有健康数据。",
+                    "此设备不支持 Apple 健康。在 iPhone 和 iPad 上可读取实际数据。")
         case .failed(let message):
-            return ("Could not read Health.", message)
+            return ("无法读取健康数据。", message)
         case .idle, .loading, .ready:
             guard let today else {
-                return ("Reading Apple Health.", "Asking the Health store for last night, today and the month before.")
+                return ("正在读取 Apple 健康。", "正在获取昨晚、今天和过去一个月的数据。")
             }
             return (today.headline, today.reason)
         }
@@ -288,7 +288,7 @@ private struct PulseCards: View {
 
             ForEach(shown) { card in
                 if card == firstAspect {
-                    Text("Your aspects")
+                    Text("你的健康概况")
                         .somaFont(type.title)
                         .foregroundStyle(colors.inkPrimary.color)
                         .accessibilityAddTraits(.isHeader)
@@ -328,7 +328,7 @@ private struct PulseMovesCard: View {
         NavigationLink(value: HomeRoute.nextMove) {
             SomaCard {
                 VStack(alignment: .leading, spacing: metrics.cardHeaderSpacing) {
-                    Text(today?.movesTitle ?? "Tonight")
+                    Text(today?.movesTitle ?? "今晚")
                         .somaFont(type.caption)
                         .foregroundStyle(colors.inkSecondary.color)
                         .accessibilityAddTraits(.isHeader)
@@ -346,7 +346,7 @@ private struct PulseMovesCard: View {
                             }
                         }
                     } else {
-                        Text("No moves yet")
+                        Text("暂无建议")
                             .somaFont(type.callout)
                             .foregroundStyle(colors.inkSecondary.color)
                     }
@@ -356,7 +356,7 @@ private struct PulseMovesCard: View {
         }
         .zoomSource(HomeRoute.nextMove)
         .buttonStyle(.somaGlassPress)
-        .accessibilityHint(Text("Opens the next move and why."))
+        .accessibilityHint(Text("打开下一项建议及其原因。"))
     }
 
     private func toggle(_ aspect: SomaAspect) {
@@ -390,14 +390,14 @@ private struct PulseEnergyCard: View {
 
         SomaCard {
             VStack(alignment: .leading, spacing: metrics.cardSpacing) {
-                Text("Energy")
+                Text("精力")
                     .somaFont(type.cardTitle)
                     .foregroundStyle(colors.inkPrimary.color)
                     .accessibilityAddTraits(.isHeader)
 
                 HStack(alignment: .bottom, spacing: metrics.cardSpacing) {
                     SomaNumber(level.map { "\(Int(($0 * 100).rounded()))" }, type.metric,
-                               unit: String(localized: "of 100"), unitSpec: type.callout)
+                               unit: String(localized: "满分 100"), unitSpec: type.callout)
                         .foregroundStyle(colors.inkPrimary.color)
                         .accessibilityElement(children: .combine)
                     Spacer(minLength: 0)
@@ -436,7 +436,7 @@ private struct PulseDayCard: View {
 
         SomaCard {
             VStack(alignment: .leading, spacing: spacing) {
-                SomaCardHeader("Today", caption: "So far")
+                SomaCardHeader("今天", caption: "截至目前")
                 SomaTimeline(today?.events ?? [])
             }
         }
@@ -462,7 +462,7 @@ private struct PulseTodayCardView: View {
             TileLink(value: HomeRoute.timeline) { PulseDayCard(today: today) }
         case .sleep:
             Button { open(.lastNight) } label: {
-                SomaAspectCard(aspect: .sleep, value: today?.sleepCard.value, unit: "asleep",
+                SomaAspectCard(aspect: .sleep, value: today?.sleepCard.value, unit: "睡眠",
                                summary: today?.sleepCard.value == nil ? nil : insights[.sleepDuration]?.insight.label) {
                     SomaNightBars(aspect: .sleep, values: today?.nights ?? Array(repeating: nil, count: 7))
                 }
@@ -471,7 +471,7 @@ private struct PulseTodayCardView: View {
             .buttonStyle(.somaGlassPress)
         case .heart:
             Button { open(.marker(.restingHeartRate)) } label: {
-                SomaAspectCard(aspect: .heart, value: today?.heartCard.value, unit: "bpm resting",
+                SomaAspectCard(aspect: .heart, value: today?.heartCard.value, unit: "静息心率（次/分）",
                                summary: today?.heartCard.value == nil ? nil : insights[.restingHeartRate]?.insight.label) {
                     SomaBandLine(aspect: .heart, values: today?.restingDays ?? [], band: today?.restingBand)
                 }
@@ -480,7 +480,7 @@ private struct PulseTodayCardView: View {
             .buttonStyle(.somaGlassPress)
         case .body:
             TileLink(value: PulseRoute.aspect(.body)) {
-                SomaAspectCard(aspect: .body, value: today?.bodyCard.value, unit: "fitness age",
+                SomaAspectCard(aspect: .body, value: today?.bodyCard.value, unit: "体能年龄",
                                summary: today?.bodyCard.summary) {
                     SomaRangeTrack(
                         aspect: .body,

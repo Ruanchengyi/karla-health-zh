@@ -71,10 +71,10 @@ struct TrackTagStyle: Equatable {
 
         var title: String {
             switch self {
-            case .daytime: "Daytime"
-            case .training: "Training"
-            case .evening: "Evening"
-            case .habits: "Habits"
+            case .daytime: String(localized: "Daytime")
+            case .training: String(localized: "Training")
+            case .evening: String(localized: "Evening")
+            case .habits: String(localized: "Habits")
             }
         }
 

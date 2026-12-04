@@ -32,7 +32,7 @@ struct TrackEveningView: View {
         let colors = theme.colors
         let now = Date.now
 
-        TrackEntryPage(title: "This evening", closesWithDone: true) {
+        TrackEntryPage(title: String(localized: "This evening"), closesWithDone: true) {
             VStack(alignment: .leading, spacing: metrics.spaceM) {
                 VStack(alignment: .leading, spacing: metrics.spaceS) {
                     TrackEyebrow("\(now.formatted(.dateTime.weekday(.wide))) \u{00B7} \(TrackClock.time(now))")
@@ -52,7 +52,7 @@ struct TrackEveningView: View {
                 let tonight = journal.offeredTags.filter { TrackReading.forTag($0.id) != .dayVariability }
                 if !tonight.isEmpty {
                     VStack(alignment: .leading, spacing: metrics.spaceS) {
-                        TrackEyebrow("Tonight")
+                        TrackEyebrow(String(localized: "Tonight"))
                         TrackFlowLayout(spacing: metrics.spaceS) {
                             ForEach(tonight) { tag in
                                 SomaChoiceChip(tag.title, isOn: journal.day(now).tags.contains(tag.id), style: .outline) {

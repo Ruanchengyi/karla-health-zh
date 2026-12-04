@@ -26,23 +26,23 @@ struct RecoveryPage: View {
     var body: some View {
         let page = ScorePages.recovery(health.scores, inputs)
 
-        ScorePageScaffold(aspect: .heart, title: "Recovery") {
+        ScorePageScaffold(aspect: .heart, title: "恢复") {
             ScoreStage(aspect: .heart, lead: page.lead, series: health.scores?.recoverySeries ?? [])
             ScoreHead(page.lead)
-            ScoreUsualCard(title: "What recovery leans on", aspect: .heart, lines: page.lines)
+            ScoreUsualCard(title: "影响恢复的因素", aspect: .heart, lines: page.lines)
             // The gauge already sets the number large: the card names the
             // band it falls in and shows where that sits among the three, in
             // steps of the page's one colour rather than traffic lights.
-            SomaChartCard(eyebrow: "Readiness", value: page.lead.word, note: page.readinessNote) {
-                SomaBandStrip(bands: ScoreExplainerKit.bands("Run down", "Partly", "Recovered", higherIsBetter: nil),
+            SomaChartCard(eyebrow: "准备状态", value: page.lead.word, note: page.readinessNote) {
+                SomaBandStrip(bands: ScoreExplainerKit.bands("疲劳", "部分恢复", "已恢复", higherIsBetter: nil),
                               aspect: .heart, marker: page.lead.value.map(Double.init),
-                              markerLabel: page.lead.value == nil ? nil : String(localized: "Today"))
+                              markerLabel: page.lead.value == nil ? nil : String(localized: "今天"))
             }
             ScoreLinks(links: [
-                ScoreLink(title: "How your score is built") { sheet = .built },
+                ScoreLink(title: "分数如何计算") { sheet = .built },
             ])
-            ScorePageLinks(routes: [(.stress, "Stress today", health.scores?.stress.map(String.init)),
-                                    (.sleep, "Last night’s sleep", health.scores?.sleep.map(String.init))])
+            ScorePageLinks(routes: [(.stress, "今日压力", health.scores?.stress.map(String.init)),
+                                    (.sleep, "昨晚的睡眠", health.scores?.sleep.map(String.init))])
             if let move = page.move {
                 ScoreMoveCard(move: move, aspect: .heart)
             }

@@ -56,7 +56,7 @@ struct TrackFoodView: View {
 
             SomaCard {
                 VStack(alignment: .leading, spacing: metrics.spaceS) {
-                    TrackEyebrow("One portion holds")
+                    TrackEyebrow(String(localized: "One portion holds"))
                     stepper("Protein", value: $protein)
                     TrackHairline()
                     stepper("Carbs", value: $carbs)
