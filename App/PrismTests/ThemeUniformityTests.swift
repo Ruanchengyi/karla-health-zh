@@ -413,7 +413,7 @@ enum ThemeScan {
 
     static let sources: [Source] = {
         let app = StyleGuardTests.root.appendingPathComponent("Prism")
-        let package = soma.appendingPathComponent("SomaUI/Sources/SomaUI")
+        let package = soma.appendingPathComponent("Packages/SomaUI/Sources/SomaUI")
         var found: [Source] = []
         for (base, isApp) in [(app, true), (package, false)] {
             for file in TypographyGuardTests.swiftFiles(under: base).sorted(by: { $0.path < $1.path }) {
